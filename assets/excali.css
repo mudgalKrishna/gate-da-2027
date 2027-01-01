@@ -1,0 +1,82 @@
+/* Excalidraw-style landing page: hand-drawn shapes are painted by excali.js (rough.js) behind [data-sketch] elements. */
+@font-face { font-family: "Virgil"; src: url("https://cdn.jsdelivr.net/gh/excalidraw/virgil@main/Virgil.woff2") format("woff2"); font-display: swap; }
+
+:root {
+  --ink: #1e1e1e; --muted: #495057; --paper: #ffffff; --dot: #dcdcdc;
+  --red: #ffc9c9; --orange: #ffd8a8; --yellow: #ffec99; --green: #b2f2bb;
+  --cyan: #99e9f2; --blue: #a5d8ff; --violet: #d0bfff; --pink: #eebefa;
+  --blue-ink: #1971c2; --violet-ink: #6741d9;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink); background-color: var(--paper);
+  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px); background-size: 24px 24px;
+  font: 19px/1.55 "Virgil", "Segoe Print", "Comic Sans MS", cursive;
+}
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* every sketched element hosts an absolutely-positioned SVG drawn by JS */
+[data-sketch] { position: relative; isolation: isolate; }
+[data-sketch] > svg.rough { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); pointer-events: none; z-index: -1; overflow: visible; }
+
+/* ---------- header ---------- */
+header.wrap { padding-top: 56px; padding-bottom: 24px; }
+.tag { display: inline-block; padding: 4px 14px; font-size: .95rem; transform: rotate(-2deg); }
+h1 { font-size: clamp(2.2rem, 5.4vw, 3.6rem); line-height: 1.15; margin: 22px 0 14px; font-weight: normal; }
+h1 .hl { padding: 0 6px; display: inline-block; white-space: nowrap; }
+.lead { font-size: 1.2rem; color: var(--muted); max-width: 760px; margin: 0; }
+.stats { display: flex; flex-wrap: wrap; gap: 26px 30px; margin: 40px 0 8px; padding: 0; list-style: none; }
+.stats li { width: 132px; height: 104px; display: grid; place-content: center; text-align: center; }
+.stats b { display: block; font-size: 2rem; font-weight: normal; line-height: 1; }
+.stats span { font-size: .9rem; color: var(--muted); }
+.stats li:nth-child(odd) { transform: rotate(-2deg); } .stats li:nth-child(even) { transform: rotate(2deg); }
+
+/* ---------- sections ---------- */
+section { padding: 34px 0 12px; }
+.section-head { display: flex; align-items: flex-end; gap: 18px; margin-bottom: 8px; flex-wrap: wrap; }
+h2 { display: inline-block; font-size: 2rem; font-weight: normal; margin: 0; padding: 0 4px 6px; }
+.note { color: var(--muted); margin: 6px 0 26px; max-width: 820px; }
+svg.doodle { width: 120px; height: 70px; overflow: visible; }
+
+/* ---------- book cards ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 34px 30px; }
+.card { padding: 24px 24px 22px; display: flex; flex-direction: column; transition: transform .2s ease; }
+.card:nth-child(3n+1) { transform: rotate(-.7deg); } .card:nth-child(3n+2) { transform: rotate(.5deg); } .card:nth-child(3n) { transform: rotate(-.3deg); }
+.card:hover { transform: rotate(0) translateY(-4px); }
+.num { width: 46px; height: 46px; display: grid; place-content: center; font-size: 1.05rem; margin-bottom: 8px; }
+h3 { font-size: 1.45rem; font-weight: normal; margin: 0 0 6px; line-height: 1.2; }
+.blurb { margin: 0 0 10px; flex: 1; }
+.meta { font-size: .92rem; color: var(--muted); margin: 0 0 8px; }
+details { margin: 0 0 16px; font-size: .95rem; }
+summary { cursor: pointer; color: var(--blue-ink); list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "✎ "; }
+details[open] summary::before { content: "✐ "; }
+details ol { margin: 8px 0 0; padding-left: 24px; }
+details li { margin: 2px 0; }
+
+/* ---------- buttons ---------- */
+.actions { display: flex; gap: 14px; margin-top: auto; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 7px 18px; text-decoration: none; font-size: 1.02rem; cursor: pointer; }
+.btn:focus-visible { outline: 2px dashed var(--violet-ink); outline-offset: 6px; }
+
+/* ---------- mock tests: paper sheets ---------- */
+.papers { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 34px 30px; }
+.paper { padding: 26px 24px 22px; display: flex; flex-direction: column; }
+.paper:nth-child(odd) { transform: rotate(1deg); } .paper:nth-child(even) { transform: rotate(-1deg); }
+.paper .big { font-size: 2.6rem; line-height: 1; margin: 0 0 4px; }
+
+/* ---------- how-to: sticky notes ---------- */
+.stickies { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 30px; }
+.sticky { padding: 22px 20px 24px; min-height: 170px; }
+.sticky:nth-child(1) { transform: rotate(-2deg); } .sticky:nth-child(2) { transform: rotate(1.5deg); }
+.sticky:nth-child(3) { transform: rotate(-1deg); } .sticky:nth-child(4) { transform: rotate(2deg); }
+.sticky b { font-size: 1.3rem; font-weight: normal; display: block; margin-bottom: 6px; }
+.sticky p { margin: 0; }
+
+footer.wrap { color: var(--muted); font-size: .95rem; padding-top: 50px; padding-bottom: 60px; }
+
+@media (max-width: 600px) { body { font-size: 17px; } .stats li { width: 112px; height: 92px; } svg.doodle { display: none; } }
+@media (prefers-reduced-motion: reduce) { .card, .card:hover { transition: none; } }
