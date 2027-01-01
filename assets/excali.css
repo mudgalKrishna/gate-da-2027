@@ -41,7 +41,7 @@ h2 { display: inline-block; font-size: 2rem; font-weight: normal; margin: 0; pad
 svg.doodle { width: 120px; height: 70px; overflow: visible; }
 
 /* ---------- book cards ---------- */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 34px 30px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 34px 30px; }
 .card { padding: 24px 24px 22px; display: flex; flex-direction: column; transition: transform .2s ease; }
 .card:nth-child(3n+1) { transform: rotate(-.7deg); } .card:nth-child(3n+2) { transform: rotate(.5deg); } .card:nth-child(3n) { transform: rotate(-.3deg); }
 .card:hover { transform: rotate(0) translateY(-4px); }
@@ -63,13 +63,13 @@ details li { margin: 2px 0; }
 .btn:focus-visible { outline: 2px dashed var(--violet-ink); outline-offset: 6px; }
 
 /* ---------- mock tests: paper sheets ---------- */
-.papers { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 34px 30px; }
+.papers { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 34px 30px; }
 .paper { padding: 26px 24px 22px; display: flex; flex-direction: column; }
 .paper:nth-child(odd) { transform: rotate(1deg); } .paper:nth-child(even) { transform: rotate(-1deg); }
 .paper .big { font-size: 2.6rem; line-height: 1; margin: 0 0 4px; }
 
 /* ---------- how-to: sticky notes ---------- */
-.stickies { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 30px; }
+.stickies { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 30px; }
 .sticky { padding: 22px 20px 24px; min-height: 170px; }
 .sticky:nth-child(1) { transform: rotate(-2deg); } .sticky:nth-child(2) { transform: rotate(1.5deg); }
 .sticky:nth-child(3) { transform: rotate(-1deg); } .sticky:nth-child(4) { transform: rotate(2deg); }
@@ -78,5 +78,6 @@ details li { margin: 2px 0; }
 
 footer.wrap { color: var(--muted); font-size: .95rem; padding-top: 50px; padding-bottom: 60px; }
 
-@media (max-width: 600px) { body { font-size: 17px; } .stats li { width: 112px; height: 92px; } svg.doodle { display: none; } }
+html, body { overflow-x: hidden; }
+@media (max-width: 600px) { body { font-size: 17px; } h1 { font-size: 2rem; } .wrap { padding: 0 16px; } header.wrap { padding-top: 32px; } .stats li { width: 112px; height: 92px; } svg.doodle { display: none; } }
 @media (prefers-reduced-motion: reduce) { .card, .card:hover { transition: none; } }
