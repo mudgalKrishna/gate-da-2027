@@ -1,0 +1,2705 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GATE DA 2027 — Mock Test 1</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']],
+          tags: 'ams', macros: { R: '\\mathbb{R}', E: '\\mathbb{E}', P: '\\mathbb{P}',
+          Var: '\\operatorname{Var}', Cov: '\\operatorname{Cov}', rank: '\\operatorname{rank}',
+          tr: '\\operatorname{tr}', argmin: '\\operatorname*{arg\\,min}', argmax: '\\operatorname*{arg\\,max}' } },
+  startup: { pageReady: () => MathJax.startup.defaultPageReady().then(() => { window.__mathDone = true; }) }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+mermaid.initialize({ startOnLoad: false, theme: 'neutral', flowchart: { htmlLabels: true, curve: 'basis', useMaxWidth: true } });
+await document.fonts.ready;
+let i = 0;
+for (const el of document.querySelectorAll('pre.mermaid')) {
+  const src = el.textContent;
+  try { const { svg } = await mermaid.render('mmd' + (i++), src); el.innerHTML = svg; el.classList.add('done'); }
+  catch (e) { el.innerHTML = '<span style="color:#c00">Diagram error: ' + e.message + '</span>'; }
+}
+window.__mermaidDone = true;
+</script>
+<style>
+:root { --ink:#1d2330; --muted:#5b6475; --accent:#1f5fae; --line:#d9dee7;
+        --def:#eef4fc; --thm:#f3f0fb; --ex:#eef8f1; --trap:#fdf1ee; --pyq:#fff7e6; --intu:#f0f9fa; }
+* { box-sizing:border-box; }
+body { font: 16.5px/1.7 "Segoe UI", system-ui, sans-serif; color:var(--ink); max-width: 860px;
+       margin: 0 auto; padding: 32px 28px 80px; }
+h1 { font-size:2em; border-bottom:3px solid var(--accent); padding-bottom:.3em; margin-top:2.2em;
+      page-break-before: always; }
+h1:first-of-type { page-break-before: avoid; }
+h2 { font-size:1.45em; color:var(--accent); margin-top:2em; border-bottom:1px solid var(--line); }
+h3 { font-size:1.18em; margin-top:1.6em; }
+p, li { text-align: left; }
+code { font-family: Consolas, monospace; background:#f3f4f7; padding:1px 5px; border-radius:4px; font-size:.92em; }
+pre code { display:block; padding:12px 14px; overflow-x:auto; background:#f6f7f9; border:1px solid var(--line); }
+table { border-collapse:collapse; margin:1em 0; width:100%; font-size:.95em; }
+th, td { border:1px solid var(--line); padding:6px 10px; vertical-align:top; }
+th { background:#f3f5f9; }
+.admonition { border-left:5px solid var(--accent); border-radius:6px; padding:10px 16px; margin:1.2em 0;
+               page-break-inside: avoid; }
+.admonition-title { font-weight:700; margin:0 0 .3em; }
+.admonition.definition { background:var(--def); border-color:#1f5fae; }
+.admonition.theorem   { background:var(--thm); border-color:#6a4bc4; }
+.admonition.proof     { background:#fafafa; border-color:#9aa3b2; }
+.admonition.example   { background:var(--ex);  border-color:#2e8b57; }
+.admonition.trap      { background:var(--trap);border-color:#c8553d; }
+.admonition.pyq       { background:var(--pyq); border-color:#d99a00; }
+.admonition.intuition { background:var(--intu);border-color:#178a94; }
+.admonition.summary   { background:#f5f6f8; border-color:#333; }
+details { background:#fbfbfc; border:1px solid var(--line); border-radius:6px; padding:8px 14px; margin:1em 0; }
+details summary { cursor:pointer; font-weight:600; }
+pre.mermaid { background:none; border:none; text-align:center; page-break-inside: avoid; }
+span.math.display { display:block; }
+mjx-container[display="true"] { overflow-x:auto; overflow-y:hidden; }
+.toc { background:#f7f8fa; border:1px solid var(--line); padding:12px 20px; border-radius:6px; }
+.cover { text-align:center; padding:120px 0 60px; page-break-after: always; }
+.cover h1 { border:none; font-size:2.6em; page-break-before: avoid; }
+@media print { body { max-width:none; padding:0 8mm; font-size:11.5pt; }
+  details { border:none; padding:0; } details > summary { list-style:none; } }
+@page { size: A4; margin: 16mm 14mm; }
+</style></head>
+<body><a href="../index.html" style="position:fixed;top:10px;left:12px;z-index:9;padding:5px 12px;border-radius:7px;background:#1f5fae;color:#fff;font:600 13px system-ui,sans-serif;text-decoration:none" class="noprint">&larr; All books &amp; mocks</a><style>@media print{.noprint{display:none}}</style>
+<div class="cover"><h1>GATE DA 2027 — Mock Test 1</h1><p>Full-length paper (65 questions, 100 marks, 3 hours) with detailed solutions</p>
+<p style="color:var(--muted)">Syllabus: GATE 2027 (IIT Madras) · Built 2027-01-01</p></div>
+<nav class="toc"><strong>Contents</strong><div class="toc">
+<ul>
+<li><a href="#general-aptitude-ga">General Aptitude (GA)</a><ul>
+<li><a href="#q1-q5-carry-one-mark-each">Q.1 – Q.5 carry ONE mark each</a></li>
+<li><a href="#q6-q10-carry-two-marks-each">Q.6 – Q.10 carry TWO marks each</a></li>
+</ul>
+</li>
+<li><a href="#data-science-and-artificial-intelligence-da">Data Science and Artificial Intelligence (DA)</a><ul>
+<li><a href="#q11-q35-carry-one-mark-each">Q.11 – Q.35 carry ONE mark each</a></li>
+<li><a href="#q36-q65-carry-two-marks-each">Q.36 – Q.65 carry TWO marks each</a></li>
+</ul>
+</li>
+<li><a href="#scoring-guide">Scoring guide</a></li>
+<li><a href="#topic-wise-summary">Topic-wise summary</a></li>
+<li><a href="#general-aptitude">General Aptitude</a><ul>
+<li><a href="#q1-word-meaning-in-context-1-mark-mcq">Q.1 — Word meaning in context (1 mark, MCQ)</a></li>
+<li><a href="#q2-successive-discounts-1-mark-mcq">Q.2 — Successive discounts (1 mark, MCQ)</a></li>
+<li><a href="#q3-grammatically-correct-sentence-1-mark-mcq">Q.3 — Grammatically correct sentence (1 mark, MCQ)</a></li>
+<li><a href="#q4-mixture-and-replacement-1-mark-mcq">Q.4 — Mixture and replacement (1 mark, MCQ)</a></li>
+<li><a href="#q5-rolling-a-cube-1-mark-mcq">Q.5 — Rolling a cube (1 mark, MCQ)</a></li>
+<li><a href="#q6-weakening-an-argument-2-marks-mcq">Q.6 — Weakening an argument (2 marks, MCQ)</a></li>
+<li><a href="#q7-pipes-and-cisterns-2-marks-mcq">Q.7 — Pipes and cisterns (2 marks, MCQ)</a></li>
+<li><a href="#q8-circular-seating-2-marks-mcq">Q.8 — Circular seating (2 marks, MCQ)</a></li>
+<li><a href="#q9-divisible-by-none-of-6-10-15-2-marks-mcq">Q.9 — Divisible by none of 6, 10, 15 (2 marks, MCQ)</a></li>
+<li><a href="#q10-syllogism-2-marks-mcq">Q.10 — Syllogism (2 marks, MCQ)</a></li>
+</ul>
+</li>
+<li><a href="#data-science-and-ai-one-mark-questions">Data Science and AI — one-mark questions</a><ul>
+<li><a href="#q11-arrangements-of-dataset-1-mark-mcq">Q.11 — Arrangements of DATASET (1 mark, MCQ)</a></li>
+<li><a href="#q12-correlation-of-mathtoken00324x-and-mathtoken00325x-1-mark-mcq">Q.12 — Correlation of \(X+Y\) and \(X-Y\) (1 mark, MCQ)</a></li>
+<li><a href="#q13-rank-of-mathtoken00343x-1-mark-mcq">Q.13 — Rank of \([(i-j)^2]\) (1 mark, MCQ)</a></li>
+<li><a href="#q14-a-mathtoken00367x-limit-1-mark-mcq">Q.14 — A \(1^\infty\) limit (1 mark, MCQ)</a></li>
+<li><a href="#q15-generator-expressions-1-mark-mcq">Q.15 — Generator expressions (1 mark, MCQ)</a></li>
+<li><a href="#q16-recurrence-mathtoken00391x-1-mark-mcq">Q.16 — Recurrence \(2T(n/4)+\sqrt{n}\) (1 mark, MCQ)</a></li>
+<li><a href="#q17-holistic-measure-1-mark-mcq">Q.17 — Holistic measure (1 mark, MCQ)</a></li>
+<li><a href="#q18-equal-depth-binning-smoothing-by-boundaries-1-mark-mcq">Q.18 — Equal-depth binning, smoothing by boundaries (1 mark, MCQ)</a></li>
+<li><a href="#q19-regression-from-summary-statistics-1-mark-mcq">Q.19 — Regression from summary statistics (1 mark, MCQ)</a></li>
+<li><a href="#q20-laplace-smoothing-in-naive-bayes-1-mark-mcq">Q.20 — Laplace smoothing in naive Bayes (1 mark, MCQ)</a></li>
+<li><a href="#q21-which-search-is-optimal-with-unequal-costs-1-mark-mcq">Q.21 — Which search is optimal with unequal costs? (1 mark, MCQ)</a></li>
+<li><a href="#q22-entailment-by-model-checking-1-mark-mcq">Q.22 — Entailment by model checking (1 mark, MCQ)</a></li>
+<li><a href="#q23-variance-and-independence-facts-1-mark-msq">Q.23 — Variance and independence facts (1 mark, MSQ)</a></li>
+<li><a href="#q24-skew-symmetric-matrices-1-mark-msq">Q.24 — Skew-symmetric matrices (1 mark, MSQ)</a></li>
+<li><a href="#q25-valid-max-heaps-1-mark-msq">Q.25 — Valid max-heaps (1 mark, MSQ)</a></li>
+<li><a href="#q26-sorting-and-inversions-1-mark-msq">Q.26 — Sorting and inversions (1 mark, MSQ)</a></li>
+<li><a href="#q27-null-in-sql-1-mark-msq">Q.27 — NULL in SQL (1 mark, MSQ)</a></li>
+<li><a href="#q28-metrics-as-the-threshold-rises-1-mark-msq">Q.28 — Metrics as the threshold rises (1 mark, MSQ)</a></li>
+<li><a href="#q29-updating-a-variance-1-mark-nat">Q.29 — Updating a variance (1 mark, NAT)</a></li>
+<li><a href="#q30-poisson-at-least-two-calls-1-mark-nat">Q.30 — Poisson: at least two calls (1 mark, NAT)</a></li>
+<li><a href="#q31-dimension-of-a-space-of-matrices-1-mark-nat">Q.31 — Dimension of a space of matrices (1 mark, NAT)</a></li>
+<li><a href="#q32-minimum-of-mathtoken00625x-1-mark-nat">Q.32 — Minimum of \(x\ln x\) (1 mark, NAT)</a></li>
+<li><a href="#q33-recursion-tracing-counting-1-bits-1-mark-nat">Q.33 — Recursion tracing: counting 1-bits (1 mark, NAT)</a></li>
+<li><a href="#q34-block-accesses-with-a-primary-index-1-mark-nat">Q.34 — Block accesses with a primary index (1 mark, NAT)</a></li>
+<li><a href="#q35-bayes-lda-threshold-with-unequal-priors-1-mark-nat">Q.35 — Bayes / LDA threshold with unequal priors (1 mark, NAT)</a></li>
+</ul>
+</li>
+<li><a href="#data-science-and-ai-two-mark-questions">Data Science and AI — two-mark questions</a><ul>
+<li><a href="#q36-defective-items-posterior-predictive-2-marks-mcq">Q.36 — Defective items: posterior predictive (2 marks, MCQ)</a></li>
+<li><a href="#q37-variance-of-the-number-of-buyers-2-marks-mcq">Q.37 — Variance of the number of buyers (2 marks, MCQ)</a></li>
+<li><a href="#q38-a-system-with-two-parameters-2-marks-mcq">Q.38 — A system with two parameters (2 marks, MCQ)</a></li>
+<li><a href="#q39-largest-cylinder-inside-a-sphere-2-marks-mcq">Q.39 — Largest cylinder inside a sphere (2 marks, MCQ)</a></li>
+<li><a href="#q40-dijkstra-with-a-negative-edge-2-marks-mcq">Q.40 — Dijkstra with a negative edge (2 marks, MCQ)</a></li>
+<li><a href="#q41-class-attributes-vs-instance-attributes-2-marks-mcq">Q.41 — Class attributes vs instance attributes (2 marks, MCQ)</a></li>
+<li><a href="#q42-size-of-an-outer-join-2-marks-mcq">Q.42 — Size of an outer join (2 marks, MCQ)</a></li>
+<li><a href="#q43-best-gini-threshold-2-marks-mcq">Q.43 — Best Gini threshold (2 marks, MCQ)</a></li>
+<li><a href="#q44-one-sgd-step-of-logistic-regression-2-marks-mcq">Q.44 — One SGD step of logistic regression (2 marks, MCQ)</a></li>
+<li><a href="#q45-alphabeta-windows-2-marks-mcq">Q.45 — Alpha–beta windows (2 marks, MCQ)</a></li>
+<li><a href="#q46-d-separation-2-marks-mcq">Q.46 — d-separation (2 marks, MCQ)</a></li>
+<li><a href="#q47-confidence-interval-and-test-duality-2-marks-msq">Q.47 — Confidence interval and test duality (2 marks, MSQ)</a></li>
+<li><a href="#q48-two-independent-exponentials-2-marks-msq">Q.48 — Two independent exponentials (2 marks, MSQ)</a></li>
+<li><a href="#q49-positive-definiteness-2-marks-msq">Q.49 — Positive definiteness (2 marks, MSQ)</a></li>
+<li><a href="#q50-a-mathtoken00957x-matrix-of-rank-3-2-marks-msq">Q.50 — A \(3\times5\) matrix of rank 3 (2 marks, MSQ)</a></li>
+<li><a href="#q51-mathtoken00990x-2-marks-msq">Q.51 — \(x^2\sin(1/x)\) (2 marks, MSQ)</a></li>
+<li><a href="#q52-binary-search-for-the-first-occurrence-2-marks-msq">Q.52 — Binary search for the first occurrence (2 marks, MSQ)</a></li>
+<li><a href="#q53-minimal-cover-normal-forms-decompositions-2-marks-msq">Q.53 — Minimal cover, normal forms, decompositions (2 marks, MSQ)</a></li>
+<li><a href="#q54-k-means-gets-stuck-in-a-local-optimum-2-marks-msq">Q.54 — k-means gets stuck in a local optimum (2 marks, MSQ)</a></li>
+<li><a href="#q55-unification-2-marks-msq">Q.55 — Unification (2 marks, MSQ)</a></li>
+<li><a href="#q56-paired-t-statistic-2-marks-nat">Q.56 — Paired t-statistic (2 marks, NAT)</a></li>
+<li><a href="#q57-expected-number-of-distinct-faces-2-marks-nat">Q.57 — Expected number of distinct faces (2 marks, NAT)</a></li>
+<li><a href="#q58-distance-from-a-vector-to-a-subspace-2-marks-nat">Q.58 — Distance from a vector to a subspace (2 marks, NAT)</a></li>
+<li><a href="#q59-linked-list-swapping-pairs-2-marks-nat">Q.59 — Linked list: swapping pairs (2 marks, NAT)</a></li>
+<li><a href="#q60-insertion-orders-that-give-the-same-bst-2-marks-nat">Q.60 — Insertion orders that give the same BST (2 marks, NAT)</a></li>
+<li><a href="#q61-all-with-a-possibly-empty-subquery-2-marks-nat">Q.61 — &gt; ALL with a possibly empty subquery (2 marks, NAT)</a></li>
+<li><a href="#q62-left-join-with-the-filter-in-on-2-marks-nat">Q.62 — LEFT JOIN with the filter in ON (2 marks, NAT)</a></li>
+<li><a href="#q63-leave-one-out-error-of-1-nn-regression-2-marks-nat">Q.63 — Leave-one-out error of 1-NN regression (2 marks, NAT)</a></li>
+<li><a href="#q64-pca-reconstruction-error-2-marks-nat">Q.64 — PCA reconstruction error (2 marks, NAT)</a></li>
+<li><a href="#q65-inference-in-a-bayesian-network-2-marks-nat">Q.65 — Inference in a Bayesian network (2 marks, NAT)</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav>
+<h1 id="mock-test-01-question-paper">Mock Test 01 — Question Paper</h1>
+<div class="admonition summary">
+<p class="admonition-title">Instructions and marking scheme</p>
+<p><strong>Paper:</strong> Data Science and Artificial Intelligence (DA) — GATE 2027 pattern. <strong>65 questions, 100 marks, 180 minutes.</strong><br />
+<strong>Sections:</strong> General Aptitude (GA), Q.1–Q.10, 15 marks. Data Science and AI (DA), Q.11–Q.65, 85 marks.<br />
+<strong>Question types:</strong> MCQ = multiple choice, exactly ONE option is correct. MSQ = multiple select, ONE OR MORE options are correct. NAT = numerical answer type, type a number.<br />
+<strong>Marking:</strong> MCQ: +1 or +2 for a correct answer; a wrong answer costs 1/3 mark (1-mark MCQ) or 2/3 mark (2-mark MCQ). MSQ: full marks only if you select exactly all the correct options; no negative marks and no partial marks. NAT: full marks if your answer lies in the accepted range; no negative marks.<br />
+<strong>Rounding:</strong> where a NAT question says "rounded off to two decimal places", an answer inside the stated range in the answer key gets full marks.<br />
+<strong>Notation:</strong> \(\mathbb{R}\) is the set of real numbers. \(\ln\) is the natural logarithm. Vectors are column vectors. Unless stated otherwise, variance of a data set means the population variance \(\frac{1}{n}\sum_i (x_i-\bar{x})^2\).<br />
+A virtual scientific calculator is allowed. Rough work is allowed.</p>
+</div>
+<h2 id="general-aptitude-ga">General Aptitude (GA)</h2>
+<h3 id="q1-q5-carry-one-mark-each">Q.1 – Q.5 carry ONE mark each</h3>
+<p><strong>Q.1</strong> (1 mark, MCQ)<br />
+Choose the word that is closest in meaning to the word in italics, as it is used in the sentence below.<br />
+"Critics praised the <em>economy</em> of her prose, which conveyed an entire life in just a few pages."<br />
+(A) prosperity<br />
+(B) concision<br />
+(C) frugality<br />
+(D) cheapness</p>
+<p><strong>Q.2</strong> (1 mark, MCQ)<br />
+A shopkeeper marks an article 40% above its cost price. He then gives two successive discounts of 10% each on the marked price. His profit, as a percentage of the cost price, is<br />
+(A) 20%<br />
+(B) 12%<br />
+(C) 13.4%<br />
+(D) 26%</p>
+<p><strong>Q.3</strong> (1 mark, MCQ)<br />
+Which one of the following sentences is grammatically correct?<br />
+(A) Each of the students have submitted their report on time.<br />
+(B) Scarcely had the train left the platform than it began to rain.<br />
+(C) He is one of those engineers who always tries to help.<br />
+(D) Neither the manager nor the engineers were aware of the change.</p>
+<p><strong>Q.4</strong> (1 mark, MCQ)<br />
+A vessel contains a mixture of milk and water in the ratio 7 : 3. Ten litres of the mixture are removed and replaced with 10 litres of water. The ratio of milk to water then becomes 7 : 5. The initial quantity of the mixture in the vessel (in litres) was<br />
+(A) 60<br />
+(B) 40<br />
+(C) 50<br />
+(D) 70</p>
+<p><strong>Q.5</strong> (1 mark, MCQ)<br />
+A cube has its six faces painted in six different colours: Red is opposite Green, Blue is opposite Yellow, and White is opposite Black. The cube rests on a table with Red on top, Blue facing you and White on your right. The cube is first rolled once to your right (it tips over its bottom-right edge, so the top face moves to the right). It is then rolled once away from you (it tips over its bottom-back edge, so the top face moves to the back). The colour on the top face now is<br />
+(A) Red<br />
+(B) Black<br />
+(C) Blue<br />
+(D) Yellow</p>
+<h3 id="q6-q10-carry-two-marks-each">Q.6 – Q.10 carry TWO marks each</h3>
+<p><strong>Q.6</strong> (2 marks, MCQ)<br />
+In 2015, a city planted trees along ten of its busiest roads. Readings taken in the summers of 2014 and 2020 show that the average afternoon road-surface temperature on these ten roads fell by about 2 °C, while on the city's other busy roads it rose slightly. The city's environment department concludes that the new trees cooled the ten roads.<br />
+Which one of the following, if true, most seriously weakens the department's conclusion?<br />
+(A) The trees planted in 2015 belong to a species that grows quickly.<br />
+(B) In 2017, the city resurfaced exactly those ten roads with a light-coloured material that reflects much more sunlight than the old dark asphalt.<br />
+(C) The average summer air temperature of the whole city rose slightly between 2014 and 2020.<br />
+(D) Residents living along the ten roads said that the roads looked more pleasant after 2015.</p>
+<p><strong>Q.7</strong> (2 marks, MCQ)<br />
+Pipe A alone can fill a tank in 12 hours and pipe B alone can fill it in 18 hours. Pipe C alone can empty the full tank in 9 hours. The tank is empty at 6:00 AM, when all three pipes are opened together. At 8:00 AM, pipe C is closed, and pipes A and B continue. The tank becomes full at<br />
+(A) 2:24 PM<br />
+(B) 3:12 PM<br />
+(C) 1:12 PM<br />
+(D) 2:48 PM</p>
+<p><strong>Q.8</strong> (2 marks, MCQ)<br />
+Six friends — Anil, Bina, Chetan, Divya, Esha and Farhan — sit around a circular table at six equally spaced seats. Two people are neighbours if their seats are next to each other.<br />
+(i) Divya sits directly opposite Esha.<br />
+(ii) Moving clockwise from Chetan, Esha is the second person (exactly one person sits between them in the clockwise direction).<br />
+(iii) Esha is a neighbour of Anil.<br />
+(iv) Divya is not a neighbour of Farhan.<br />
+(v) Chetan does not sit directly opposite Farhan.<br />
+Who sits directly opposite Bina?<br />
+(A) Farhan<br />
+(B) Anil<br />
+(C) Chetan<br />
+(D) Divya</p>
+<p><strong>Q.9</strong> (2 marks, MCQ)<br />
+The number of integers from 1 to 1000 (both inclusive) that are divisible by none of 6, 10 and 15 is<br />
+(A) 668<br />
+(B) 734<br />
+(C) 767<br />
+(D) 700</p>
+<p><strong>Q.10</strong> (2 marks, MCQ)<br />
+Statements: All sensors are devices. Some devices are fragile. No fragile object is waterproof.<br />
+Conclusions:<br />
+I. Some sensors are fragile.<br />
+II. Some devices are not waterproof.<br />
+III. No sensor is waterproof.<br />
+Assuming the statements are true, which of the conclusions logically follow?<br />
+(A) None of the conclusions follows.<br />
+(B) Only conclusion I follows.<br />
+(C) Only conclusion II follows.<br />
+(D) Only conclusions II and III follow.</p>
+<h2 id="data-science-and-artificial-intelligence-da">Data Science and Artificial Intelligence (DA)</h2>
+<h3 id="q11-q35-carry-one-mark-each">Q.11 – Q.35 carry ONE mark each</h3>
+<p><strong>Q.11</strong> (1 mark, MCQ)<br />
+The seven letters of the word DATASET are arranged in a row. In how many distinct arrangements are no two identical letters next to each other?<br />
+(A) 540<br />
+(B) 1020<br />
+(C) 660<br />
+(D) 900</p>
+<p><strong>Q.12</strong> (1 mark, MCQ)<br />
+Random variables \(X\) and \(Y\) have \(\Var(X)=4\), \(\Var(Y)=9\) and \(\Cov(X,Y)=-3\). The correlation coefficient between \(X+Y\) and \(X-Y\) is<br />
+(A) \(-\frac{5}{13}\)<br />
+(B) \(-\frac{5}{\sqrt{133}}\)<br />
+(C) \(\frac{5}{\sqrt{133}}\)<br />
+(D) \(-\frac{1}{2}\)</p>
+<p><strong>Q.13</strong> (1 mark, MCQ)<br />
+Let \(A\) be the \(5\times 5\) real matrix with entries \(a_{ij}=(i-j)^2\) for \(i,j\in\{1,2,3,4,5\}\). The rank of \(A\) is<br />
+(A) 1<br />
+(B) 2<br />
+(C) 5<br />
+(D) 3</p>
+<p><strong>Q.14</strong> (1 mark, MCQ)<br />
+The value of \(\displaystyle\lim_{x\to\infty}\left(\frac{x}{x+2}\right)^{3x}\) is<br />
+(A) \(e^{-6}\)<br />
+(B) \(e^{6}\)<br />
+(C) \(e^{-2/3}\)<br />
+(D) \(1\)</p>
+<p><strong>Q.15</strong> (1 mark, MCQ)<br />
+What is printed by the following Python program?</p>
+<pre class="highlight"><code class="language-python">nums = [3, 1, 4, 1, 5]
+g = (n for n in nums if n &gt; 1)
+nums.append(9)
+print(max(g), sum(g))</code></pre>
+<p>(A) 5 12<br />
+(B) 9 21<br />
+(C) 5 0<br />
+(D) 9 0</p>
+<p><strong>Q.16</strong> (1 mark, MCQ)<br />
+A recursive algorithm has running time \(T(n)=2\,T(n/4)+\sqrt{n}\) for \(n&gt;1\), with \(T(1)=1\). Then \(T(n)\) is<br />
+(A) \(\Theta(\sqrt{n})\)<br />
+(B) \(\Theta(\sqrt{n}\log n)\)<br />
+(C) \(\Theta(n)\)<br />
+(D) \(\Theta(\log^2 n)\)</p>
+<p><strong>Q.17</strong> (1 mark, MCQ)<br />
+In a data warehouse, a measure is computed for every cell of a data cube. A measure is called <em>holistic</em> if, in general, its value for a cell cannot be computed by combining a bounded number of summary values from the sub-cells that make up that cell. Which one of the following measures is holistic?<br />
+(A) AVERAGE<br />
+(B) MEDIAN<br />
+(C) MAX<br />
+(D) SUM</p>
+<p><strong>Q.18</strong> (1 mark, MCQ)<br />
+The sorted values of an attribute are: 5, 7, 12, 13, 18, 22, 23, 30, 31, 40, 41, 45. They are partitioned into 3 equal-frequency (equal-depth) bins, and then smoothed by bin boundaries (every value is replaced by the nearer of the minimum and maximum of its bin). The value 23 is replaced by<br />
+(A) 23.25<br />
+(B) 30<br />
+(C) 18<br />
+(D) 22.5</p>
+<p><strong>Q.19</strong> (1 mark, MCQ)<br />
+For a data set of pairs \((x_i,y_i)\), the sample means are \(\bar{x}=4\) and \(\bar{y}=10\), the standard deviations are \(s_x=2\) and \(s_y=5\), and the correlation coefficient is \(r=0.6\). A simple linear regression \(y=\beta_0+\beta_1x\) is fitted by ordinary least squares. The fitted value of \(y\) at \(x=6\) is<br />
+(A) 13<br />
+(B) 15<br />
+(C) 11.2<br />
+(D) 10.48</p>
+<p><strong>Q.20</strong> (1 mark, MCQ)<br />
+A multinomial naive Bayes spam filter is trained with add-one (Laplace) smoothing. In the training emails of the class <em>ham</em>, there are 100 word tokens in total, and the vocabulary has 50 distinct words. The word "lottery" is in the vocabulary but never appears in any ham email. The smoothed estimate of \(P(\text{lottery}\mid\text{ham})\) is<br />
+(A) \(0\)<br />
+(B) \(\frac{1}{101}\)<br />
+(C) \(\frac{1}{51}\)<br />
+(D) \(\frac{1}{150}\)</p>
+<p><strong>Q.21</strong> (1 mark, MCQ)<br />
+In a finite state space, every action has a strictly positive cost, but different actions may have different costs. Which one of the following search strategies is guaranteed to return a least-cost path to a goal?<br />
+(A) Breadth-first search<br />
+(B) Iterative deepening depth-first search<br />
+(C) Uniform-cost search<br />
+(D) Greedy best-first search</p>
+<p><strong>Q.22</strong> (1 mark, MCQ)<br />
+Let the knowledge base be \(KB=(p\lor q)\land(q\Rightarrow r)\land(r\Rightarrow p)\), where \(p,q,r\) are propositional symbols. Which one of the following sentences is entailed by \(KB\)?<br />
+(A) \(q\)<br />
+(B) \(p\)<br />
+(C) \(r\)<br />
+(D) \(\lnot q\)</p>
+<p><strong>Q.23</strong> (1 mark, MSQ)<br />
+Let \(X\) and \(Y\) be random variables with finite, positive variances \(\sigma_X^2\) and \(\sigma_Y^2\). Which of the following statements is/are ALWAYS true?<br />
+(A) \(\Var(X+Y)=\Var(X)+\Var(Y)\)<br />
+(B) If \(X\) and \(Y\) are independent, then \(\E[XY]=\E[X]\,\E[Y]\).<br />
+(C) \(\Var(X-Y)\le(\sigma_X+\sigma_Y)^2\)<br />
+(D) If \(\Cov(X,Y)=0\), then \(X\) and \(Y\) are independent.</p>
+<p><strong>Q.24</strong> (1 mark, MSQ)<br />
+Let \(A\) be a nonzero \(3\times 3\) real matrix with \(A^T=-A\). Which of the following statements is/are correct?<br />
+(A) \(x^TAx=0\) for every \(x\in\mathbb{R}^3\).<br />
+(B) \(A^2\) is skew-symmetric.<br />
+(C) \(\det(A)=0\).<br />
+(D) \(I+A\) is invertible, where \(I\) is the \(3\times 3\) identity matrix.</p>
+<p><strong>Q.25</strong> (1 mark, MSQ)<br />
+Each array below stores a complete binary tree in level order, with the root at index 1 and the children of index \(i\) at indices \(2i\) and \(2i+1\). Which of the arrays is/are valid max-heaps?<br />
+(A) [50, 45, 40, 20, 46, 30, 10]<br />
+(B) [50, 30, 40, 10, 20, 35, 25]<br />
+(C) [50, 20, 45, 15, 10, 48, 30]<br />
+(D) [50, 40, 30, 35, 10, 20, 25]</p>
+<p><strong>Q.26</strong> (1 mark, MSQ)<br />
+An array of \(n\) distinct integers has exactly \(k\) inversions (an inversion is a pair of positions \(i&lt;j\) with \(A[i]&gt;A[j]\)). Consider the standard versions of the following algorithms for sorting in increasing order: insertion sort (each key is shifted left past every larger element before it), bubble sort (adjacent out-of-order elements are swapped), and top-down merge sort. Which of the following statements is/are correct for every such array?<br />
+(A) Insertion sort performs exactly \(k\) element shifts.<br />
+(B) Merge sort performs exactly \(k\) key comparisons.<br />
+(C) Bubble sort performs exactly \(k\) swaps.<br />
+(D) Insertion sort performs at most \(k+n-1\) key comparisons.</p>
+<p><strong>Q.27</strong> (1 mark, MSQ)<br />
+A table T has a single integer column x and exactly three rows, with x values 1, 2 and NULL. Standard SQL semantics are used. Which of the following queries return the value 2?<br />
+(A) <code>SELECT COUNT(*) FROM T WHERE NOT (x &gt; 1);</code><br />
+(B) <code>SELECT COUNT(x) FROM T;</code><br />
+(C) <code>SELECT COUNT(*) FROM T WHERE x NOT IN (3, NULL);</code><br />
+(D) <code>SELECT COUNT(*) FROM T WHERE x = 1 OR x &lt;&gt; 1;</code></p>
+<p><strong>Q.28</strong> (1 mark, MSQ)<br />
+A binary classifier gives each test example a score \(s(x)\) and predicts <em>positive</em> exactly when \(s(x)\ge t\), for a threshold \(t\). The test set is fixed and contains both positive and negative examples. As the threshold \(t\) is increased, which of the following statements is/are ALWAYS true, whatever the scores and labels are?<br />
+(A) Recall (the true positive rate) never increases.<br />
+(B) Precision never decreases.<br />
+(C) The false positive rate never increases.<br />
+(D) Accuracy never decreases.</p>
+<p><strong>Q.29</strong> (1 mark, NAT)<br />
+Five observations have mean 10 and variance 4, where the variance of \(n\) values is \(\frac{1}{n}\sum_i(x_i-\bar{x})^2\). A sixth observation with value 16 is added. The variance of the six observations (same definition) is <strong><em>_</em></strong>_ (rounded off to two decimal places).</p>
+<p><strong>Q.30</strong> (1 mark, NAT)<br />
+The number of calls arriving at a help desk in one minute follows a Poisson distribution. The probability that no call arrives in a minute is 0.2. The probability that at least two calls arrive in a minute is <strong><em>_</em></strong>_ (rounded off to two decimal places).</p>
+<p><strong>Q.31</strong> (1 mark, NAT)<br />
+Let \(V\) be the set of all \(3\times 3\) real symmetric matrices in which every row sums to 0 and the trace is 0. Then \(V\) is a subspace of the space of \(3\times 3\) real matrices. The dimension of \(V\) is <strong><em>_</em></strong>_ (answer in integer).</p>
+<p><strong>Q.32</strong> (1 mark, NAT)<br />
+The minimum value of \(f(x)=x\ln x\) over all \(x&gt;0\) is <strong><em>_</em></strong>_ (rounded off to two decimal places).</p>
+<p><strong>Q.33</strong> (1 mark, NAT)<br />
+What is printed by the following Python program? (Answer in integer.)</p>
+<pre class="highlight"><code class="language-python">def f(n):
+    if n &lt; 2:
+        return n
+    return f(n // 2) + n % 2
+
+print(sum(f(i) for i in range(20)))</code></pre>
+<p><strong>Q.34</strong> (1 mark, NAT)<br />
+A data file has 30,000 records of fixed length 100 bytes. The records are stored unspanned in disk blocks of 1024 bytes and the file is sorted on its primary key. A primary (sparse) index keeps one entry per data block; each index entry has a 9-byte key and a 6-byte block pointer, and index entries are also stored unspanned in 1024-byte blocks. To retrieve the record with a given key value, a binary search is done on the index blocks and then the required data block is read. The number of block accesses needed in the worst case is <strong><em>_</em></strong>_ (answer in integer).</p>
+<p><strong>Q.35</strong> (1 mark, NAT)<br />
+In a one-dimensional two-class problem, the class-conditional density of class 1 is normal with mean 0 and variance 4, and that of class 2 is normal with mean 4 and variance 4. The prior probabilities are \(P(\text{class }1)=0.8\) and \(P(\text{class }2)=0.2\). The Bayes minimum-error classifier (which is exactly what linear discriminant analysis gives for these shared-variance Gaussians) assigns \(x\) to class 2 exactly when \(x&gt;t\). The value of \(t\) is <strong><em>_</em></strong>_ (rounded off to two decimal places).</p>
+<h3 id="q36-q65-carry-two-marks-each">Q.36 – Q.65 carry TWO marks each</h3>
+<p><strong>Q.36</strong> (2 marks, MCQ)<br />
+A machine is either in a <em>good</em> state, with probability 0.8, or in a <em>bad</em> state, with probability 0.2, and its state does not change during a production run. In the good state each item produced is defective with probability 0.05; in the bad state, with probability 0.3. Given the state, items are defective independently of each other. The first two items of a run are both found to be defective. The probability that the third item is also defective is<br />
+(A) 0.100<br />
+(B) 0.300<br />
+(C) 0.275<br />
+(D) 0.900</p>
+<p><strong>Q.37</strong> (2 marks, MCQ)<br />
+The number \(N\) of customers who enter a shop in an hour follows a Poisson distribution with mean 4. Each customer, independently of the others and of \(N\), makes a purchase with probability \(\frac{1}{4}\). Let \(X\) be the number of customers who make a purchase in that hour. The variance of \(X\) is<br />
+(A) 0.75<br />
+(B) 1<br />
+(C) 3<br />
+(D) 4</p>
+<p><strong>Q.38</strong> (2 marks, MCQ)<br />
+Consider the system of linear equations in \(x,y,z\), where \(a\) and \(b\) are real parameters:</p>
+<p><span class="math display">\[\begin{aligned}
+x+y+az &amp;= 1\\
+x+ay+z &amp;= 1\\
+ax+y+z &amp;= b
+\end{aligned}\]</span></p>
+<p>Which one of the following statements is correct?<br />
+(A) The system has a unique solution for every \(a\neq 1\).<br />
+(B) The system has infinitely many solutions if and only if \(a=1\) and \(b=1\).<br />
+(C) The system has no solution if and only if \(a=-2\).<br />
+(D) The system has infinitely many solutions if and only if \((a,b)=(1,1)\) or \((a,b)=(-2,-2)\).</p>
+<p><strong>Q.39</strong> (2 marks, MCQ)<br />
+A right circular cylinder is placed inside a sphere of radius \(3\sqrt{3}\) cm so that both circular rims of the cylinder touch the sphere. The maximum possible volume of the cylinder, in \(\text{cm}^3\), is<br />
+(A) \(108\pi\)<br />
+(B) \(54\pi\)<br />
+(C) \(108\sqrt{3}\,\pi\)<br />
+(D) \(32\sqrt{3}\,\pi\)</p>
+<p><strong>Q.40</strong> (2 marks, MCQ)<br />
+The function below is run on a directed graph with the edges listed in the table, starting from vertex S. Note that one edge has a negative weight and the graph has no cycle.</p>
+<pre class="highlight"><code class="language-python">import heapq
+
+def dijkstra(adj, s):
+    dist = {v: float('inf') for v in adj}
+    dist[s] = 0
+    done = set()
+    pq = [(0, s)]
+    while pq:
+        d, u = heapq.heappop(pq)
+        if u in done:
+            continue
+        done.add(u)
+        for v, w in adj[u]:
+            if v not in done and d + w &lt; dist[v]:
+                dist[v] = d + w
+                heapq.heappush(pq, (dist[v], v))
+    return dist</code></pre>
+<table>
+<thead>
+<tr>
+<th>Edge</th>
+<th>S→A</th>
+<th>S→B</th>
+<th>B→A</th>
+<th>A→C</th>
+<th>C→D</th>
+<th>B→D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weight</td>
+<td>1</td>
+<td>4</td>
+<td>−4</td>
+<td>2</td>
+<td>2</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>For which vertices is the returned value <code>dist[v]</code> NOT equal to the true shortest-path distance from S?<br />
+(A) A, C and D<br />
+(B) Only A<br />
+(C) Only A and C<br />
+(D) None of the vertices, because the graph has no negative cycle</p>
+<p><strong>Q.41</strong> (2 marks, MCQ)<br />
+What is printed by the following Python program?</p>
+<pre class="highlight"><code class="language-python">class Counter:
+    count = 0
+    items = []
+    def __init__(self, v):
+        self.count += 1
+        self.items.append(v)
+
+a = Counter(1)
+b = Counter(2)
+b.items = [9]
+c = Counter(3)
+print(Counter.count, len(Counter.items), len(a.items), b.items)</code></pre>
+<p>(A) 3 3 3 [9]<br />
+(B) 0 3 3 [9]<br />
+(C) 0 2 2 [9, 3]<br />
+(D) 3 2 2 [9]</p>
+<p><strong>Q.42</strong> (2 marks, MCQ)<br />
+Relation R(A, B) has exactly 10 tuples and A is its primary key. Relation S(B, C) has exactly 6 tuples and B is its primary key. R.B is a foreign key that references S.B, and R.B is declared NOT NULL. Consider the left outer join of S with R on the condition S.B = R.B, which keeps every tuple of S. Over all legal instances of R and S with these sizes, the minimum and the maximum possible number of tuples in the result are, respectively,<br />
+(A) 6 and 16<br />
+(B) 10 and 16<br />
+(C) 6 and 60<br />
+(D) 10 and 15</p>
+<p><strong>Q.43</strong> (2 marks, MCQ)<br />
+A decision tree is to split the following training data on the numeric feature \(x\) (hours studied) at a threshold \(t\), sending \(x&lt;t\) to the left child and \(x&gt;t\) to the right child. Only midpoints between consecutive distinct values of \(x\) are considered as thresholds, and the threshold with the smallest weighted Gini impurity of the two children is chosen.</p>
+<table>
+<thead>
+<tr>
+<th>\(x\)</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pass?</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>The chosen threshold and the corresponding weighted Gini impurity are<br />
+(A) 5.5 and 0.20<br />
+(B) 2.5 and 0.33<br />
+(C) 4.5 and 0.375<br />
+(D) 5.5 and 0.32</p>
+<p><strong>Q.44</strong> (2 marks, MCQ)<br />
+A logistic regression model \(P(y=1\mid x)=\sigma(w^Tx+b)\), with \(\sigma(z)=\frac{1}{1+e^{-z}}\), is trained by stochastic gradient descent on the cross-entropy loss \(L=-[\,y\ln p+(1-y)\ln(1-p)\,]\), where \(p=\sigma(w^Tx+b)\). The learning rate is 0.5 and the initial parameters are \(w=(0,0)^T\) and \(b=0\). One SGD step is taken on the single example \(x=(1,2)^T\), \(y=1\). Which option gives the updated parameters and the new predicted probability \(P(y=1\mid x)\) for the same \(x\)?<br />
+(A) \(w=(-0.25,-0.5)^T\), \(b=-0.25\), new probability \(\approx 0.18\)<br />
+(B) \(w=(0.5,1)^T\), \(b=0.5\), new probability \(\approx 0.95\)<br />
+(C) \(w=(0.25,0.5)^T\), \(b=0.25\), new probability \(\approx 0.82\)<br />
+(D) \(w=(0.25,0.5)^T\), \(b=0\), new probability \(\approx 0.78\)</p>
+<p><strong>Q.45</strong> (2 marks, MCQ)<br />
+Alpha–beta pruning (children visited from left to right) is run on the game tree below. R is a MAX node, B, C and D are MIN nodes, and E to J are MAX nodes. The leaf values, from left to right, are 3, 8, 5, 2, 6, 1, 9, 4, 2, 7, 10, 3 (two leaves under each of E, F, G, H, I, J in that order).</p>
+<pre class="mermaid">graph TD
+  R[&quot;R (MAX)&quot;] --&gt; B[&quot;B (MIN)&quot;]
+  R --&gt; C[&quot;C (MIN)&quot;]
+  R --&gt; D[&quot;D (MIN)&quot;]
+  B --&gt; E[&quot;E (MAX)&quot;]
+  B --&gt; F[&quot;F (MAX)&quot;]
+  C --&gt; G[&quot;G (MAX)&quot;]
+  C --&gt; H[&quot;H (MAX)&quot;]
+  D --&gt; I[&quot;I (MAX)&quot;]
+  D --&gt; J[&quot;J (MAX)&quot;]
+  E --&gt; L1[&quot;3&quot;]
+  E --&gt; L2[&quot;8&quot;]
+  F --&gt; L3[&quot;5&quot;]
+  F --&gt; L4[&quot;2&quot;]
+  G --&gt; L5[&quot;6&quot;]
+  G --&gt; L6[&quot;1&quot;]
+  H --&gt; L7[&quot;9&quot;]
+  H --&gt; L8[&quot;4&quot;]
+  I --&gt; L9[&quot;2&quot;]
+  I --&gt; L10[&quot;7&quot;]
+  J --&gt; L11[&quot;10&quot;]
+  J --&gt; L12[&quot;3&quot;]</pre>
+<p>Which option gives the pair \((\alpha,\beta)\) passed to node J when alpha–beta first reaches J, and the number of leaves that are never evaluated?<br />
+(A) \((6,7)\), and 3 leaves are never evaluated<br />
+(B) \((6,7)\), and 2 leaves are never evaluated<br />
+(C) \((5,7)\), and 2 leaves are never evaluated<br />
+(D) \((6,+\infty)\), and 1 leaf is never evaluated</p>
+<p><strong>Q.46</strong> (2 marks, MCQ)<br />
+A Bayesian network has the directed edges A→C, B→C, C→D, B→E, E→F and D→F.</p>
+<pre class="mermaid">graph TD
+  A --&gt; C
+  B --&gt; C
+  C --&gt; D
+  B --&gt; E
+  E --&gt; F
+  D --&gt; F</pre>
+<p>Which one of the following sets of observed variables does NOT d-separate A from F?<br />
+(A) {C, E}<br />
+(B) {B, D}<br />
+(C) {B, C}<br />
+(D) {D}</p>
+<p><strong>Q.47</strong> (2 marks, MSQ)<br />
+A random sample of size 25 is drawn from a normal population whose standard deviation is known to be \(\sigma=10\). The 95% confidence interval for the population mean \(\mu\), computed with \(z_{0.025}=1.96\), is \([46.08,\ 53.92]\). Which of the following statements is/are correct?<br />
+(A) The sample mean is 50.<br />
+(B) A two-sided z-test of \(H_0:\mu=45\) against \(H_1:\mu\neq45\) at the 5% level of significance rejects \(H_0\).<br />
+(C) The 99% confidence interval computed from the same sample is narrower than the 95% interval.<br />
+(D) If the sample size were 100, with the same sample mean and \(\sigma\), the 95% confidence interval would have width 3.92.</p>
+<p><strong>Q.48</strong> (2 marks, MSQ)<br />
+Let \(X\) be exponentially distributed with mean 1 and \(Y\) be exponentially distributed with mean \(\frac{1}{2}\), with \(X\) and \(Y\) independent. Which of the following statements is/are correct?<br />
+(A) \(P(X&lt;Y)=\frac{2}{3}\)<br />
+(B) \(\min(X,Y)\) is exponentially distributed with mean \(\frac{1}{3}\).<br />
+(C) \(\E[\max(X,Y)]=\frac{7}{6}\)<br />
+(D) \(\E[X\mid X&gt;1]=2\)</p>
+<p><strong>Q.49</strong> (2 marks, MSQ)<br />
+For a real number \(a\), let</p>
+<p><span class="math display">\[M=\begin{bmatrix}2&amp;a&amp;0\\ a&amp;2&amp;a\\ 0&amp;a&amp;2\end{bmatrix}.\]</span></p>
+<p>For which of the following values of \(a\) is the quadratic form \(x^TMx\) positive definite?<br />
+(A) \(a=0\)<br />
+(B) \(a=1.5\)<br />
+(C) \(a=-1.4\)<br />
+(D) \(a=1\)</p>
+<p><strong>Q.50</strong> (2 marks, MSQ)<br />
+Let \(A\) be a \(3\times 5\) real matrix of rank 3. Which of the following statements is/are correct?<br />
+(A) The system \(Ax=b\) has at least one solution for every \(b\in\mathbb{R}^3\).<br />
+(B) The null space of \(A\) has dimension 2.<br />
+(C) The \(3\times 3\) matrix \(AA^T\) is invertible.<br />
+(D) The \(5\times 5\) matrix \(A^TA\) is invertible.</p>
+<p><strong>Q.51</strong> (2 marks, MSQ)<br />
+Let \(f:\mathbb{R}\to\mathbb{R}\) be defined by \(f(x)=x^2\sin\left(\frac{1}{x}\right)\) for \(x\neq0\) and \(f(0)=0\). Which of the following statements is/are correct?<br />
+(A) \(f\) is continuous at \(x=0\).<br />
+(B) \(f'(0)\) exists and \(f'(0)=0\).<br />
+(C) \(f'\) is continuous at \(x=0\).<br />
+(D) \(f'(x)\) exists for every real \(x\).</p>
+<p><strong>Q.52</strong> (2 marks, MSQ)<br />
+The function below is called with a list <code>A</code> sorted in non-decreasing order (duplicates allowed) and a value <code>x</code>.</p>
+<pre class="highlight"><code class="language-python">def search(A, x):
+    lo, hi = 0, len(A) - 1
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        if A[mid] &lt; x:
+            lo = mid + 1
+        else:
+            hi = mid
+    if A and A[lo] == x:
+        return lo
+    return -1</code></pre>
+<p>Which of the following statements is/are correct?<br />
+(A) If the line <code>hi = mid</code> is replaced by <code>hi = mid - 1</code>, the function still returns an index of <code>x</code> whenever <code>x</code> occurs in <code>A</code>.<br />
+(B) If <code>x</code> occurs in <code>A</code>, the function returns the index of the first (leftmost) occurrence of <code>x</code>.<br />
+(C) The <code>while</code> loop terminates for every sorted list <code>A</code> and every value <code>x</code>.<br />
+(D) If the line <code>lo = mid + 1</code> is replaced by <code>lo = mid</code>, the <code>while</code> loop runs forever for some inputs.</p>
+<p><strong>Q.53</strong> (2 marks, MSQ)<br />
+Consider the relation schema R(A, B, C, D, E) with the set of functional dependencies \(F=\{A\to BC,\ B\to C,\ AB\to D,\ D\to E\}\). Which of the following statements is/are correct?<br />
+(A) The decomposition of R into R1(A, B) and R2(C, D, E) is a lossless-join decomposition.<br />
+(B) \(\{A\to B,\ B\to C,\ A\to D,\ D\to E\}\) is a minimal cover of \(F\).<br />
+(C) The decomposition of R into R1(A, B, D), R2(B, C) and R3(D, E) is lossless-join but NOT dependency-preserving.<br />
+(D) R is in 2NF but not in 3NF.</p>
+<p><strong>Q.54</strong> (2 marks, MSQ)<br />
+The k-means algorithm with \(k=2\) and squared Euclidean distance (Lloyd's algorithm: assign every point to its nearest centroid, then move each centroid to the mean of its points, and repeat until the assignment stops changing) is run on the one-dimensional data set {1, 2, 3, 8, 9, 10, 25} with initial centroids 1 and 2. Which of the following statements is/are correct?<br />
+(A) The final clusters are {1, 2, 3} and {8, 9, 10, 25}.<br />
+(B) The final within-cluster sum of squared distances is 196.<br />
+(C) The final clustering has the smallest within-cluster sum of squared distances among all ways of splitting the data into two non-empty clusters.<br />
+(D) If the initial centroids were 1 and 25 instead, the final clusters would be {1, 2, 3, 8, 9, 10} and {25}.</p>
+<p><strong>Q.55</strong> (2 marks, MSQ)<br />
+In first-order logic, \(x\), \(y\), \(z\) are variables, \(John\) is a constant, and \(Mother\), \(f\), \(g\), \(h\) are function symbols. Which of the following pairs of atomic sentences can be unified (with the occurs check)?<br />
+(A) \(Knows(John,\,x)\) and \(Knows(y,\,Mother(y))\)<br />
+(B) \(Knows(x,\,x)\) and \(Knows(John,\,Mother(John))\)<br />
+(C) \(P(x,\,f(x))\) and \(P(f(y),\,y)\)<br />
+(D) \(Q(g(x),\,y)\) and \(Q(z,\,h(z))\)</p>
+<p><strong>Q.56</strong> (2 marks, NAT)<br />
+Five trainees took a typing test before and after a training programme. Their scores are:</p>
+<table>
+<thead>
+<tr>
+<th>Trainee</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before</td>
+<td>70</td>
+<td>65</td>
+<td>80</td>
+<td>72</td>
+<td>68</td>
+</tr>
+<tr>
+<td>After</td>
+<td>72</td>
+<td>69</td>
+<td>79</td>
+<td>75</td>
+<td>70</td>
+</tr>
+</tbody>
+</table>
+<p>The value of the paired t-statistic for testing \(H_0\): "the mean of (After − Before) is 0" is <strong><em>_</em></strong>_ (rounded off to two decimal places).</p>
+<p><strong>Q.57</strong> (2 marks, NAT)<br />
+A fair six-sided die is rolled 6 times. The expected number of distinct faces that appear is <strong><em>_</em></strong>_ (rounded off to two decimal places).</p>
+<p><strong>Q.58</strong> (2 marks, NAT)<br />
+Let \(W=\operatorname{span}\{(1,1,1,1)^T,\ (1,2,1,2)^T\}\subset\mathbb{R}^4\) and \(b=(1,2,3,4)^T\). The value of \(\min_{w\in W}\lVert b-w\rVert^2\) (the squared Euclidean distance from \(b\) to \(W\)) is <strong><em>_</em></strong>_ (answer in integer).</p>
+<p><strong>Q.59</strong> (2 marks, NAT)<br />
+What is printed by the following Python program? (Answer in integer.)</p>
+<pre class="highlight"><code class="language-python">class Node:
+    def __init__(self, val, nxt=None):
+        self.val = val
+        self.nxt = nxt
+
+def build(vals):
+    head = None
+    for v in reversed(vals):
+        head = Node(v, head)
+    return head
+
+def mystery(head):
+    dummy = Node(0, head)
+    prev = dummy
+    while prev.nxt and prev.nxt.nxt:
+        a = prev.nxt
+        b = a.nxt
+        a.nxt = b.nxt
+        b.nxt = a
+        prev.nxt = b
+        prev = a
+    return dummy.nxt
+
+head = mystery(build([1, 2, 3, 4, 5, 6, 7]))
+total, pos = 0, 1
+while head:
+    total += pos * head.val
+    pos += 1
+    head = head.nxt
+print(total)</code></pre>
+<p><strong>Q.60</strong> (2 marks, NAT)<br />
+Inserting the keys 4, 2, 6, 1, 3, 5, 7 in this order into an initially empty binary search tree (no balancing) gives a perfectly balanced tree of height 2. The number of orderings (permutations) of the keys 1, 2, ..., 7 that, when inserted in that order into an initially empty binary search tree, produce exactly this same tree is <strong><em>_</em></strong>_ (answer in integer).</p>
+<p><strong>Q.61</strong> (2 marks, NAT)<br />
+Consider the table Emp(eid, dept, salary):</p>
+<table>
+<thead>
+<tr>
+<th>eid</th>
+<th>dept</th>
+<th>salary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>D1</td>
+<td>50</td>
+</tr>
+<tr>
+<td>2</td>
+<td>D1</td>
+<td>70</td>
+</tr>
+<tr>
+<td>3</td>
+<td>D1</td>
+<td>70</td>
+</tr>
+<tr>
+<td>4</td>
+<td>D2</td>
+<td>40</td>
+</tr>
+<tr>
+<td>5</td>
+<td>D3</td>
+<td>60</td>
+</tr>
+<tr>
+<td>6</td>
+<td>D3</td>
+<td>30</td>
+</tr>
+<tr>
+<td>7</td>
+<td>D4</td>
+<td>80</td>
+</tr>
+<tr>
+<td>8</td>
+<td>D3</td>
+<td>60</td>
+</tr>
+<tr>
+<td>9</td>
+<td>D5</td>
+<td>90</td>
+</tr>
+<tr>
+<td>10</td>
+<td>D5</td>
+<td>20</td>
+</tr>
+</tbody>
+</table>
+<p>The following query is run with standard SQL semantics:</p>
+<pre class="highlight"><code class="language-sql">SELECT COUNT(*)
+FROM Emp e
+WHERE e.salary &gt; ALL (SELECT f.salary
+                      FROM Emp f
+                      WHERE f.dept = e.dept AND f.eid &lt;&gt; e.eid);</code></pre>
+<p>The value returned by the query is <strong><em>_</em></strong>_ (answer in integer).</p>
+<p><strong>Q.62</strong> (2 marks, NAT)<br />
+Consider the tables Dept(did, dname) and Emp(eid, did, salary):</p>
+<table>
+<thead>
+<tr>
+<th>did</th>
+<th>dname</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HR</td>
+</tr>
+<tr>
+<td>2</td>
+<td>IT</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Ops</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Legal</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>eid</th>
+<th>did</th>
+<th>salary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>40</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>60</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>70</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2</td>
+<td>80</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2</td>
+<td>30</td>
+</tr>
+<tr>
+<td>6</td>
+<td>3</td>
+<td>20</td>
+</tr>
+<tr>
+<td>7</td>
+<td>NULL</td>
+<td>90</td>
+</tr>
+</tbody>
+</table>
+<p>The following query is run:</p>
+<pre class="highlight"><code class="language-sql">SELECT d.dname, COUNT(*) AS c
+FROM Dept d LEFT JOIN Emp e
+     ON d.did = e.did AND e.salary &gt; 50
+GROUP BY d.dname;</code></pre>
+<p>The sum of the values in column c over all rows of the result is <strong><em>_</em></strong>_ (answer in integer).</p>
+<p><strong>Q.63</strong> (2 marks, NAT)<br />
+A 1-nearest-neighbour regressor (the prediction for a point is the \(y\) value of the closest training point, using \(|x-x'|\) as distance) is evaluated by leave-one-out cross-validation on the data below.</p>
+<table>
+<thead>
+<tr>
+<th>\(x\)</th>
+<th>1</th>
+<th>2</th>
+<th>4</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(y\)</td>
+<td>3</td>
+<td>5</td>
+<td>4</td>
+<td>10</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p>The leave-one-out mean squared error is <strong><em>_</em></strong>_ (rounded off to one decimal place).</p>
+<p><strong>Q.64</strong> (2 marks, NAT)<br />
+The data set has four points in \(\mathbb{R}^2\): \((4,2)\), \((2,4)\), \((-2,0)\) and \((0,-2)\). PCA is done on the mean-centred data, and every point is reconstructed from its projection onto the first principal component only (the reconstruction is the sample mean plus the projection of the centred point onto the first principal direction). The average, over the four points, of the squared Euclidean distance between a point and its reconstruction is <strong><em>_</em></strong>_ (answer in integer).</p>
+<p><strong>Q.65</strong> (2 marks, NAT)<br />
+A website can go down (\(D=1\)) because of a power cut (\(P=1\)) or a server overload (\(O=1\)), and a user complaint (\(C=1\)) depends only on whether the site is down. The Bayesian network has edges P→D, O→D and D→C, with the probabilities below.</p>
+<pre class="mermaid">graph TD
+  P[&quot;P: power cut&quot;] --&gt; D[&quot;D: site down&quot;]
+  O[&quot;O: overload&quot;] --&gt; D
+  D --&gt; C[&quot;C: complaint&quot;]</pre>
+<p>\(P(P=1)=0.1\) and \(P(O=1)=0.2\).</p>
+<table>
+<thead>
+<tr>
+<th>P</th>
+<th>O</th>
+<th>\(P(D=1\mid P,O)\)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0.99</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0.90</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0.60</td>
+</tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0.05</td>
+</tr>
+</tbody>
+</table>
+<p>\(P(C=1\mid D=1)=0.8\) and \(P(C=1\mid D=0)=0.1\).</p>
+<p>The value of \(P(P=1\mid C=1)\) is <strong><em>_</em></strong>_ (rounded off to two decimal places).</p>
+<h1 id="answer-key">Answer Key</h1>
+<p>Difficulty: E = easy, M = medium, H = hard (at or above the hardest real GATE DA 2024–2026 questions). For MSQ, the answer lists every correct option; you must select exactly these. For NAT, any answer inside the range gets full marks.</p>
+<table>
+<thead>
+<tr>
+<th>Q</th>
+<th>Type</th>
+<th>Marks</th>
+<th>Answer / Range</th>
+<th>Subject</th>
+<th>Topic</th>
+<th>Difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MCQ</td>
+<td>1</td>
+<td>B</td>
+<td>GA</td>
+<td>Verbal: word meaning in context</td>
+<td>M</td>
+</tr>
+<tr>
+<td>2</td>
+<td>MCQ</td>
+<td>1</td>
+<td>C</td>
+<td>GA</td>
+<td>Quantitative: successive discounts, profit</td>
+<td>E</td>
+</tr>
+<tr>
+<td>3</td>
+<td>MCQ</td>
+<td>1</td>
+<td>D</td>
+<td>GA</td>
+<td>Verbal: grammar (agreement, correlatives)</td>
+<td>E</td>
+</tr>
+<tr>
+<td>4</td>
+<td>MCQ</td>
+<td>1</td>
+<td>A</td>
+<td>GA</td>
+<td>Quantitative: mixtures and replacement</td>
+<td>M</td>
+</tr>
+<tr>
+<td>5</td>
+<td>MCQ</td>
+<td>1</td>
+<td>C</td>
+<td>GA</td>
+<td>Spatial: rolling a cube</td>
+<td>M</td>
+</tr>
+<tr>
+<td>6</td>
+<td>MCQ</td>
+<td>2</td>
+<td>B</td>
+<td>GA</td>
+<td>Verbal: weakening an argument</td>
+<td>M</td>
+</tr>
+<tr>
+<td>7</td>
+<td>MCQ</td>
+<td>2</td>
+<td>D</td>
+<td>GA</td>
+<td>Quantitative: pipes and cisterns</td>
+<td>E</td>
+</tr>
+<tr>
+<td>8</td>
+<td>MCQ</td>
+<td>2</td>
+<td>A</td>
+<td>GA</td>
+<td>Analytical: circular seating</td>
+<td>H</td>
+</tr>
+<tr>
+<td>9</td>
+<td>MCQ</td>
+<td>2</td>
+<td>B</td>
+<td>GA</td>
+<td>Quantitative: inclusion–exclusion on divisibility</td>
+<td>H</td>
+</tr>
+<tr>
+<td>10</td>
+<td>MCQ</td>
+<td>2</td>
+<td>C</td>
+<td>GA</td>
+<td>Logical: syllogism</td>
+<td>M</td>
+</tr>
+<tr>
+<td>11</td>
+<td>MCQ</td>
+<td>1</td>
+<td>C</td>
+<td>Probability &amp; Statistics</td>
+<td>Counting: arrangements with no equal neighbours</td>
+<td>M</td>
+</tr>
+<tr>
+<td>12</td>
+<td>MCQ</td>
+<td>1</td>
+<td>B</td>
+<td>Probability &amp; Statistics</td>
+<td>Covariance and correlation of linear combinations</td>
+<td>M</td>
+</tr>
+<tr>
+<td>13</td>
+<td>MCQ</td>
+<td>1</td>
+<td>D</td>
+<td>Linear Algebra</td>
+<td>Rank via column space</td>
+<td>M</td>
+</tr>
+<tr>
+<td>14</td>
+<td>MCQ</td>
+<td>1</td>
+<td>A</td>
+<td>Calculus &amp; Optimization</td>
+<td>Limit of the form \(1^\infty\)</td>
+<td>E</td>
+</tr>
+<tr>
+<td>15</td>
+<td>MCQ</td>
+<td>1</td>
+<td>D</td>
+<td>Python / DSA</td>
+<td>Generators: lazy evaluation and exhaustion</td>
+<td>M</td>
+</tr>
+<tr>
+<td>16</td>
+<td>MCQ</td>
+<td>1</td>
+<td>B</td>
+<td>Python / DSA</td>
+<td>Recurrences: Master theorem</td>
+<td>E</td>
+</tr>
+<tr>
+<td>17</td>
+<td>MCQ</td>
+<td>1</td>
+<td>B</td>
+<td>DBMS &amp; Warehousing</td>
+<td>Warehouse measures: holistic</td>
+<td>E</td>
+</tr>
+<tr>
+<td>18</td>
+<td>MCQ</td>
+<td>1</td>
+<td>C</td>
+<td>DBMS &amp; Warehousing</td>
+<td>Discretization: equal-depth binning, smoothing</td>
+<td>E</td>
+</tr>
+<tr>
+<td>19</td>
+<td>MCQ</td>
+<td>1</td>
+<td>A</td>
+<td>Machine Learning</td>
+<td>Simple linear regression from summary statistics</td>
+<td>E</td>
+</tr>
+<tr>
+<td>20</td>
+<td>MCQ</td>
+<td>1</td>
+<td>D</td>
+<td>Machine Learning</td>
+<td>Naive Bayes with Laplace smoothing</td>
+<td>E</td>
+</tr>
+<tr>
+<td>21</td>
+<td>MCQ</td>
+<td>1</td>
+<td>C</td>
+<td>AI</td>
+<td>Uninformed search: optimality</td>
+<td>E</td>
+</tr>
+<tr>
+<td>22</td>
+<td>MCQ</td>
+<td>1</td>
+<td>B</td>
+<td>AI</td>
+<td>Propositional logic: entailment by model checking</td>
+<td>M</td>
+</tr>
+<tr>
+<td>23</td>
+<td>MSQ</td>
+<td>1</td>
+<td>B, C</td>
+<td>Probability &amp; Statistics</td>
+<td>Variance, covariance, independence</td>
+<td>M</td>
+</tr>
+<tr>
+<td>24</td>
+<td>MSQ</td>
+<td>1</td>
+<td>A, C, D</td>
+<td>Linear Algebra</td>
+<td>Skew-symmetric matrices</td>
+<td>H</td>
+</tr>
+<tr>
+<td>25</td>
+<td>MSQ</td>
+<td>1</td>
+<td>B, D</td>
+<td>Python / DSA</td>
+<td>Binary heaps: heap property</td>
+<td>E</td>
+</tr>
+<tr>
+<td>26</td>
+<td>MSQ</td>
+<td>1</td>
+<td>A, C, D</td>
+<td>Python / DSA</td>
+<td>Sorting and inversions</td>
+<td>H</td>
+</tr>
+<tr>
+<td>27</td>
+<td>MSQ</td>
+<td>1</td>
+<td>B, D</td>
+<td>DBMS &amp; Warehousing</td>
+<td>SQL: NULL and three-valued logic</td>
+<td>H</td>
+</tr>
+<tr>
+<td>28</td>
+<td>MSQ</td>
+<td>1</td>
+<td>A, C</td>
+<td>Machine Learning</td>
+<td>Evaluation metrics vs threshold</td>
+<td>M</td>
+</tr>
+<tr>
+<td>29</td>
+<td>NAT</td>
+<td>1</td>
+<td>8.32 to 8.34</td>
+<td>Probability &amp; Statistics</td>
+<td>Descriptive statistics: updating variance</td>
+<td>E</td>
+</tr>
+<tr>
+<td>30</td>
+<td>NAT</td>
+<td>1</td>
+<td>0.47 to 0.49</td>
+<td>Probability &amp; Statistics</td>
+<td>Poisson distribution</td>
+<td>E</td>
+</tr>
+<tr>
+<td>31</td>
+<td>NAT</td>
+<td>1</td>
+<td>2</td>
+<td>Linear Algebra</td>
+<td>Dimension of a matrix subspace</td>
+<td>H</td>
+</tr>
+<tr>
+<td>32</td>
+<td>NAT</td>
+<td>1</td>
+<td>−0.37 to −0.36</td>
+<td>Calculus &amp; Optimization</td>
+<td>Single-variable minimum</td>
+<td>E</td>
+</tr>
+<tr>
+<td>33</td>
+<td>NAT</td>
+<td>1</td>
+<td>40</td>
+<td>Python / DSA</td>
+<td>Recursion tracing</td>
+<td>M</td>
+</tr>
+<tr>
+<td>34</td>
+<td>NAT</td>
+<td>1</td>
+<td>7</td>
+<td>DBMS &amp; Warehousing</td>
+<td>Primary index: block accesses</td>
+<td>M</td>
+</tr>
+<tr>
+<td>35</td>
+<td>NAT</td>
+<td>1</td>
+<td>3.38 to 3.40</td>
+<td>Machine Learning</td>
+<td>LDA / Bayes decision threshold with priors</td>
+<td>M</td>
+</tr>
+<tr>
+<td>36</td>
+<td>MCQ</td>
+<td>2</td>
+<td>C</td>
+<td>Probability &amp; Statistics</td>
+<td>Bayes theorem: posterior predictive</td>
+<td>M</td>
+</tr>
+<tr>
+<td>37</td>
+<td>MCQ</td>
+<td>2</td>
+<td>B</td>
+<td>Probability &amp; Statistics</td>
+<td>Law of total variance, Poisson thinning</td>
+<td>H</td>
+</tr>
+<tr>
+<td>38</td>
+<td>MCQ</td>
+<td>2</td>
+<td>D</td>
+<td>Linear Algebra</td>
+<td>Parametric linear systems: consistency</td>
+<td>M</td>
+</tr>
+<tr>
+<td>39</td>
+<td>MCQ</td>
+<td>2</td>
+<td>A</td>
+<td>Calculus &amp; Optimization</td>
+<td>Optimization word problem</td>
+<td>M</td>
+</tr>
+<tr>
+<td>40</td>
+<td>MCQ</td>
+<td>2</td>
+<td>A</td>
+<td>Python / DSA</td>
+<td>Dijkstra with a negative edge</td>
+<td>H</td>
+</tr>
+<tr>
+<td>41</td>
+<td>MCQ</td>
+<td>2</td>
+<td>B</td>
+<td>Python / DSA</td>
+<td>Class vs instance attributes</td>
+<td>H</td>
+</tr>
+<tr>
+<td>42</td>
+<td>MCQ</td>
+<td>2</td>
+<td>D</td>
+<td>DBMS &amp; Warehousing</td>
+<td>Outer join cardinality with keys</td>
+<td>M</td>
+</tr>
+<tr>
+<td>43</td>
+<td>MCQ</td>
+<td>2</td>
+<td>A</td>
+<td>Machine Learning</td>
+<td>Decision tree: Gini threshold split</td>
+<td>M</td>
+</tr>
+<tr>
+<td>44</td>
+<td>MCQ</td>
+<td>2</td>
+<td>C</td>
+<td>Machine Learning</td>
+<td>Logistic regression: one SGD step</td>
+<td>M</td>
+</tr>
+<tr>
+<td>45</td>
+<td>MCQ</td>
+<td>2</td>
+<td>B</td>
+<td>AI</td>
+<td>Alpha–beta pruning: windows and pruned leaves</td>
+<td>H</td>
+</tr>
+<tr>
+<td>46</td>
+<td>MCQ</td>
+<td>2</td>
+<td>D</td>
+<td>AI</td>
+<td>Bayesian networks: d-separation</td>
+<td>H</td>
+</tr>
+<tr>
+<td>47</td>
+<td>MSQ</td>
+<td>2</td>
+<td>A, B, D</td>
+<td>Probability &amp; Statistics</td>
+<td>Confidence interval and z-test duality</td>
+<td>M</td>
+</tr>
+<tr>
+<td>48</td>
+<td>MSQ</td>
+<td>2</td>
+<td>B, C, D</td>
+<td>Probability &amp; Statistics</td>
+<td>Exponential: min, max, memorylessness</td>
+<td>H</td>
+</tr>
+<tr>
+<td>49</td>
+<td>MSQ</td>
+<td>2</td>
+<td>A, C, D</td>
+<td>Linear Algebra</td>
+<td>Positive definiteness</td>
+<td>M</td>
+</tr>
+<tr>
+<td>50</td>
+<td>MSQ</td>
+<td>2</td>
+<td>A, B, C</td>
+<td>Linear Algebra</td>
+<td>Rank, null space, \(AA^T\) and \(A^TA\)</td>
+<td>M</td>
+</tr>
+<tr>
+<td>51</td>
+<td>MSQ</td>
+<td>2</td>
+<td>A, B, D</td>
+<td>Calculus &amp; Optimization</td>
+<td>Continuity and differentiability</td>
+<td>H</td>
+</tr>
+<tr>
+<td>52</td>
+<td>MSQ</td>
+<td>2</td>
+<td>B, C, D</td>
+<td>Python / DSA</td>
+<td>Binary search: correctness and termination</td>
+<td>H</td>
+</tr>
+<tr>
+<td>53</td>
+<td>MSQ</td>
+<td>2</td>
+<td>B, D</td>
+<td>DBMS &amp; Warehousing</td>
+<td>Minimal cover, normal forms, decomposition</td>
+<td>H</td>
+</tr>
+<tr>
+<td>54</td>
+<td>MSQ</td>
+<td>2</td>
+<td>A, B, D</td>
+<td>Machine Learning</td>
+<td>k-means: run and local optimum</td>
+<td>H</td>
+</tr>
+<tr>
+<td>55</td>
+<td>MSQ</td>
+<td>2</td>
+<td>A, D</td>
+<td>AI</td>
+<td>First-order logic: unification</td>
+<td>M</td>
+</tr>
+<tr>
+<td>56</td>
+<td>NAT</td>
+<td>2</td>
+<td>2.38 to 2.40</td>
+<td>Probability &amp; Statistics</td>
+<td>Paired t-test</td>
+<td>E</td>
+</tr>
+<tr>
+<td>57</td>
+<td>NAT</td>
+<td>2</td>
+<td>3.98 to 4.00</td>
+<td>Probability &amp; Statistics</td>
+<td>Expectation by indicator variables</td>
+<td>H</td>
+</tr>
+<tr>
+<td>58</td>
+<td>NAT</td>
+<td>2</td>
+<td>4</td>
+<td>Linear Algebra</td>
+<td>Projection, Gram–Schmidt, distance</td>
+<td>M</td>
+</tr>
+<tr>
+<td>59</td>
+<td>NAT</td>
+<td>2</td>
+<td>137</td>
+<td>Python / DSA</td>
+<td>Linked list pointer manipulation</td>
+<td>M</td>
+</tr>
+<tr>
+<td>60</td>
+<td>NAT</td>
+<td>2</td>
+<td>80</td>
+<td>Python / DSA</td>
+<td>BST insertion orders (counting)</td>
+<td>H</td>
+</tr>
+<tr>
+<td>61</td>
+<td>NAT</td>
+<td>2</td>
+<td>3</td>
+<td>DBMS &amp; Warehousing</td>
+<td>SQL: correlated subquery with ALL</td>
+<td>M</td>
+</tr>
+<tr>
+<td>62</td>
+<td>NAT</td>
+<td>2</td>
+<td>5</td>
+<td>DBMS &amp; Warehousing</td>
+<td>SQL: LEFT JOIN, condition in ON, COUNT(*)</td>
+<td>M</td>
+</tr>
+<tr>
+<td>63</td>
+<td>NAT</td>
+<td>2</td>
+<td>3.39 to 3.41</td>
+<td>Machine Learning</td>
+<td>k-NN regression with LOOCV</td>
+<td>M</td>
+</tr>
+<tr>
+<td>64</td>
+<td>NAT</td>
+<td>2</td>
+<td>2</td>
+<td>Machine Learning</td>
+<td>PCA reconstruction error</td>
+<td>M</td>
+</tr>
+<tr>
+<td>65</td>
+<td>NAT</td>
+<td>2</td>
+<td>0.27 to 0.29</td>
+<td>AI</td>
+<td>Exact inference in a Bayesian network</td>
+<td>H</td>
+</tr>
+</tbody>
+</table>
+<h2 id="scoring-guide">Scoring guide</h2>
+<ol>
+<li>For each question, decide whether your response is correct, wrong or unattempted.</li>
+<li><strong>MCQ:</strong> correct = +1 (Q.1–5, Q.11–35) or +2 (Q.6–10, Q.36–65). Wrong = −1/3 for a 1-mark MCQ and −2/3 for a 2-mark MCQ. Unattempted = 0.</li>
+<li><strong>MSQ:</strong> you get the full marks only if the set of options you chose is exactly the set in the key. Any missing or extra option gives 0. There is no negative mark.</li>
+<li><strong>NAT:</strong> full marks if your number lies inside the range (ends included); otherwise 0. There is no negative mark.</li>
+<li>Total = (sum of marks for correct answers) − (1/3 × number of wrong 1-mark MCQs) − (2/3 × number of wrong 2-mark MCQs).</li>
+</ol>
+<p>Worked example: say you answer 20 one-mark questions correctly, 18 two-mark questions correctly, get 4 one-mark MCQs wrong and 3 two-mark MCQs wrong, and all your wrong MSQ/NAT answers score 0. Then total = 20 × 1 + 18 × 2 − 4 × (1/3) − 3 × (2/3) = 20 + 36 − 1.33 − 2 = 52.67 out of 100.</p>
+<p>Only 23 MCQs of the DA section and all 10 GA questions carry negative marks, so a guess on an MSQ or NAT never costs you marks; a guess on an MCQ costs you on average unless you can remove at least one option.</p>
+<h2 id="topic-wise-summary">Topic-wise summary</h2>
+<table>
+<thead>
+<tr>
+<th>Subject</th>
+<th>Questions</th>
+<th>Count</th>
+<th>Marks</th>
+<th>Easy</th>
+<th>Medium</th>
+<th>Hard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General Aptitude</td>
+<td>1–10</td>
+<td>10</td>
+<td>15</td>
+<td>3</td>
+<td>5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Probability &amp; Statistics</td>
+<td>11, 12, 23, 29, 30, 36, 37, 47, 48, 56, 57</td>
+<td>11</td>
+<td>17</td>
+<td>3</td>
+<td>5</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Linear Algebra</td>
+<td>13, 24, 31, 38, 49, 50, 58</td>
+<td>7</td>
+<td>11</td>
+<td>0</td>
+<td>5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Calculus &amp; Optimization</td>
+<td>14, 32, 39, 51</td>
+<td>4</td>
+<td>6</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Python / DSA</td>
+<td>15, 16, 25, 26, 33, 40, 41, 52, 59, 60</td>
+<td>10</td>
+<td>15</td>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr>
+<td>DBMS &amp; Warehousing</td>
+<td>17, 18, 27, 34, 42, 53, 61, 62</td>
+<td>8</td>
+<td>12</td>
+<td>2</td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Machine Learning</td>
+<td>19, 20, 28, 35, 43, 44, 54, 63, 64</td>
+<td>9</td>
+<td>14</td>
+<td>2</td>
+<td>6</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Artificial Intelligence</td>
+<td>21, 22, 45, 46, 55, 65</td>
+<td>6</td>
+<td>10</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td>1–65</td>
+<td><strong>65</strong></td>
+<td><strong>100</strong></td>
+<td><strong>15 (23%)</strong></td>
+<td><strong>31 (48%)</strong></td>
+<td><strong>19 (29%)</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>MCQ</th>
+<th>MSQ</th>
+<th>NAT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GA (Q.1–10)</td>
+<td>10</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>DA one-mark (Q.11–35)</td>
+<td>12</td>
+<td>6</td>
+<td>7</td>
+</tr>
+<tr>
+<td>DA two-mark (Q.36–65)</td>
+<td>11</td>
+<td>9</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p>A rough guide to this paper: a score of 45+ is a strong performance, 60+ is excellent. If you scored low in one subject row above, revise the chapters named in the solutions for that subject first.</p>
+<h1 id="detailed-solutions">Detailed Solutions</h1>
+<p>How to use this part: first attempt the whole paper in 3 hours. Then, for every question, read the key idea, follow each step, and read why the wrong options are wrong — those are the traps the examiner sets. Every number here was checked by running Python (and every SQL query was run in SQLite and DuckDB).</p>
+<h2 id="general-aptitude">General Aptitude</h2>
+<h3 id="q1-word-meaning-in-context-1-mark-mcq">Q.1 — Word meaning in context (1 mark, MCQ)</h3>
+<p><strong>Question (brief):</strong> In "Critics praised the <em>economy</em> of her prose, which conveyed an entire life in just a few pages", which word is closest in meaning to <em>economy</em>?</p>
+<p><strong>Key idea:</strong> Many words have a common meaning and a less common meaning. The sentence decides which one is used.</p>
+<p><strong>Solution:</strong><br />
+Step 1: The common meaning of "economy" is about money: the economy of a country, or spending money carefully.<br />
+Step 2: A second meaning is "careful, efficient use of something, so that nothing is wasted".<br />
+Step 3: The sentence is about prose (written language). It says she conveyed "an entire life in just a few pages". So she used very few words to say a lot. This is the second meaning, applied to words.<br />
+Step 4: The word that means "saying a lot in few words" is <em>concision</em>.</p>
+<p><strong>Answer:</strong> (B) concision.</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(A) prosperity — this is the "economy of a nation" sense (wealth). It has nothing to do with writing.<br />
+(C) frugality — this is the "saving money" sense. It is the trap: it is a real synonym of economy, but in the wrong sense for this sentence.<br />
+(D) cheapness — this suggests low cost or low quality, and the critics were praising her.</p>
+<p><strong>Revise:</strong> Aptitude Ch 1 — Verbal ability (vocabulary in context).</p>
+<h3 id="q2-successive-discounts-1-mark-mcq">Q.2 — Successive discounts (1 mark, MCQ)</h3>
+<p><strong>Question (brief):</strong> Mark-up 40% on cost, then two successive discounts of 10% each. Find the profit percentage.</p>
+<p><strong>Key idea:</strong> Successive percentage changes multiply; they do not add.</p>
+<p><strong>Solution:</strong><br />
+Step 1: Take the cost price as 100 (any value works, because we want a percentage).<br />
+Step 2: Marked price = 100 + 40% of 100 = 140.<br />
+Step 3: After the first 10% discount, the price is 90% of 140 = 0.9 × 140 = 126.<br />
+Step 4: After the second 10% discount, the price is 90% of 126 = 0.9 × 126 = 113.4.<br />
+Step 5: Profit = 113.4 − 100 = 13.4 on a cost of 100, so the profit is 13.4%.</p>
+<p><strong>Answer:</strong> (C) 13.4%.</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(A) 20% — adds the percentages: 40 − 10 − 10 = 20. Successive discounts do not add.<br />
+(B) 12% — treats the two discounts as one 20% discount: 0.8 × 140 = 112. But two 10% discounts give 0.9 × 0.9 = 0.81, not 0.80.<br />
+(D) 26% — applies only one discount: 0.9 × 140 = 126.</p>
+<p><strong>Revise:</strong> Aptitude Ch 2 — Quantitative (percentages, profit and loss).</p>
+<h3 id="q3-grammatically-correct-sentence-1-mark-mcq">Q.3 — Grammatically correct sentence (1 mark, MCQ)</h3>
+<p><strong>Question (brief):</strong> Pick the grammatically correct sentence.</p>
+<p><strong>Key idea:</strong> Check each sentence for one rule: subject–verb agreement, fixed word pairs, and what a relative pronoun refers to.</p>
+<p><strong>Solution:</strong><br />
+Step 1: (A) "Each of the students have submitted their report". The subject is "Each", which is singular. So the verb must be "has", not "have". Wrong.<br />
+Step 2: (B) "Scarcely had the train left ... than it began to rain". The fixed pair is "scarcely ... when" (or "hardly ... when"). "No sooner ... than" is the pair that uses "than". Wrong.<br />
+Step 3: (C) "He is one of those engineers who always tries to help". Here "who" refers to "those engineers" (plural), because the sentence says he belongs to a group of engineers who try to help. So it must be "who always try". Wrong.<br />
+Step 4: (D) "Neither the manager nor the engineers were aware". With "neither ... nor", the verb agrees with the subject nearer to it. The nearer subject is "the engineers" (plural), so "were" is correct. Correct.</p>
+<p><strong>Answer:</strong> (D).</p>
+<p><strong>Why the other options are wrong:</strong> (A) plural verb with the singular subject "each"; (B) wrong pair "scarcely ... than"; (C) singular verb "tries" although "who" refers to the plural "engineers".</p>
+<p><strong>Revise:</strong> Aptitude Ch 1 — Verbal ability (grammar).</p>
+<h3 id="q4-mixture-and-replacement-1-mark-mcq">Q.4 — Mixture and replacement (1 mark, MCQ)</h3>
+<p><strong>Question (brief):</strong> Milk : water = 7 : 3. Remove 10 litres of mixture, add 10 litres of water; the ratio becomes 7 : 5. Find the initial quantity.</p>
+<p><strong>Key idea:</strong> The removed mixture has the same ratio as the whole mixture. Replacing with water does not change the total volume.</p>
+<p><strong>Solution:</strong><br />
+Step 1: Let the initial quantity be \(T\) litres. Milk \(=\frac{7}{10}T\) and water \(=\frac{3}{10}T\).<br />
+Step 2: The 10 litres removed have milk and water in the ratio 7 : 3, so they contain 7 litres of milk and 3 litres of water.<br />
+Step 3: Milk left \(=\frac{7}{10}T-7\). After adding 10 litres of water, the total is again \(T\) litres.<br />
+Step 4: The new ratio 7 : 5 means milk is \(\frac{7}{7+5}=\frac{7}{12}\) of the total. So</p>
+<p><span class="math display">\[\frac{7}{10}T-7=\frac{7}{12}T.\]</span></p>
+<p>Step 5: Multiply both sides by 60 (the LCM of 10 and 12): \(42T-420=35T\).<br />
+Step 6: Subtract \(35T\) from both sides: \(7T-420=0\), so \(T=60\).<br />
+Step 7: Check: milk \(=42-7=35\), water \(=18-3+10=25\), and \(35:25=7:5\). Correct.</p>
+<p><strong>Answer:</strong> (A) 60.</p>
+<p><strong>Why the other options are wrong:</strong> 40, 50 and 70 fail the check in Step 7. For example, with \(T=50\): milk \(=35-7=28\), water \(=15-3+10=22\), ratio \(28:22=14:11\), not \(7:5\).</p>
+<p><strong>Revise:</strong> Aptitude Ch 2 — Quantitative (ratio, mixtures).</p>
+<h3 id="q5-rolling-a-cube-1-mark-mcq">Q.5 — Rolling a cube (1 mark, MCQ)</h3>
+<p><strong>Question (brief):</strong> Red on top, Blue in front, White on the right. Roll right once, then roll away once. Which colour is on top?</p>
+<p><strong>Key idea:</strong> When a cube rolls in one direction, only the four faces around that direction move, and they move one step in a cycle. The two faces on the axis of rolling stay where they are.</p>
+<p><strong>Solution:</strong><br />
+Step 1: Start. Top = Red, Bottom = Green (opposite Red), Front = Blue, Back = Yellow (opposite Blue), Right = White, Left = Black (opposite White).<br />
+Step 2: Roll to the right. The cube turns about the front–back axis, so Front and Back do not change. The top face goes to the right, the right face goes to the bottom, the bottom face goes to the left, and the left face comes to the top.<br />
+Step 3: After roll 1: Top = Black (was left), Right = Red (was top), Bottom = White (was right), Left = Green (was bottom), Front = Blue, Back = Yellow.<br />
+Step 4: Roll away from you. The cube turns about the left–right axis, so Left and Right do not change. The top goes to the back, the back goes to the bottom, the bottom goes to the front, and the front comes to the top.<br />
+Step 5: After roll 2: Top = Blue (was front), Back = Black (was top), Bottom = Yellow (was back), Front = White (was bottom), Right = Red, Left = Green.</p>
+<table>
+<thead>
+<tr>
+<th>Face</th>
+<th>Start</th>
+<th>After rolling right</th>
+<th>After rolling away</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top</td>
+<td>Red</td>
+<td>Black</td>
+<td>Blue</td>
+</tr>
+<tr>
+<td>Front</td>
+<td>Blue</td>
+<td>Blue</td>
+<td>White</td>
+</tr>
+<tr>
+<td>Right</td>
+<td>White</td>
+<td>Red</td>
+<td>Red</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer:</strong> (C) Blue.</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(A) Red — this would mean no net change; but each roll changes the top face.<br />
+(B) Black — this is the top after only the first roll. You stopped one roll early.<br />
+(D) Yellow — you moved the back face to the top in roll 2. When a cube rolls away from you, the face that was in front comes up, not the back face.</p>
+<p><strong>Revise:</strong> Aptitude Ch 4 — Spatial reasoning (cubes and dice).</p>
+<h3 id="q6-weakening-an-argument-2-marks-mcq">Q.6 — Weakening an argument (2 marks, MCQ)</h3>
+<p><strong>Question (brief):</strong> Roads with new trees cooled by 2 °C while other roads warmed slightly. The conclusion: the trees caused the cooling. Which fact weakens this most?</p>
+<p><strong>Key idea:</strong> A causal conclusion is weakened most by a different cause that acted on exactly the same roads at the same time (a confounding factor).</p>
+<p><strong>Solution:</strong><br />
+Step 1: The argument: trees were planted on ten roads → those ten roads became cooler → so the trees caused the cooling.<br />
+Step 2: The hidden assumption: nothing else that affects road temperature changed on those ten roads between 2014 and 2020.<br />
+Step 3: Option (B) says those exact ten roads were resurfaced in 2017 with a light-coloured, reflective material. A reflective surface absorbs less sunlight, so it stays cooler. This gives another explanation for the same fall in temperature.<br />
+Step 4: So the data no longer show that the trees caused the cooling. The conclusion is seriously weakened.</p>
+<p><strong>Answer:</strong> (B).</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(A) A fast-growing species makes tree cooling more likely by 2020, so it slightly strengthens the conclusion.<br />
+(C) If the whole city became warmer, the fall on the ten roads is even more striking. This strengthens the conclusion.<br />
+(D) Looks are not temperature. This is irrelevant.</p>
+<p><strong>Revise:</strong> Aptitude Ch 1 — Verbal ability (critical reasoning).</p>
+<h3 id="q7-pipes-and-cisterns-2-marks-mcq">Q.7 — Pipes and cisterns (2 marks, MCQ)</h3>
+<p><strong>Question (brief):</strong> A fills in 12 h, B in 18 h, C empties in 9 h. All open at 6 AM; C closed at 8 AM. When is the tank full?</p>
+<p><strong>Key idea:</strong> Take the tank capacity as the LCM of the times, so that every rate is a whole number of units per hour.</p>
+<p><strong>Solution:</strong><br />
+Step 1: LCM of 12, 18 and 9 is 36. Let the tank hold 36 units.<br />
+Step 2: Rate of A \(=36/12=3\) units per hour. Rate of B \(=36/18=2\) units per hour. Rate of C \(=36/9=4\) units per hour (emptying).<br />
+Step 3: From 6 AM to 8 AM (2 hours), all three work. Net rate \(=3+2-4=1\) unit per hour. Water after 2 hours \(=2\times1=2\) units.<br />
+Step 4: Remaining \(=36-2=34\) units. Now only A and B work, at \(3+2=5\) units per hour.<br />
+Step 5: Time needed \(=34/5=6.8\) hours \(=6\) hours \(+\ 0.8\times60\) minutes \(=6\) hours 48 minutes.<br />
+Step 6: 8:00 AM + 6 h 48 min = 2:48 PM.</p>
+<p><strong>Answer:</strong> (D) 2:48 PM.</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(A) 2:24 PM is 6.4 hours after 8 AM, which comes from thinking 4 units were filled in the first two hours (32 left, 32/5 = 6.4 h), for example by taking C's rate wrongly.<br />
+(B) 3:12 PM forgets the 2 units already filled: 36/5 = 7.2 h after 8 AM.<br />
+(C) 1:12 PM ignores pipe C completely: 36/5 = 7.2 h after 6 AM.</p>
+<p><strong>Revise:</strong> Aptitude Ch 2 — Quantitative (time and work).</p>
+<h3 id="q8-circular-seating-2-marks-mcq">Q.8 — Circular seating (2 marks, MCQ)</h3>
+<p><strong>Question (brief):</strong> Six people around a round table with five clues. Who sits opposite Bina?</p>
+<p><strong>Key idea:</strong> Start from the clues that fix relative positions (opposite, "second clockwise"), build a chain, then use the "not" clues to place the rest.</p>
+<p><strong>Solution:</strong><br />
+Step 1: Number the seats clockwise. Put Chetan at seat 0 (in a circle only relative positions matter).<br />
+Step 2: Clue (ii): going clockwise from Chetan, Esha is the second person. So Esha is at seat 2 (seat 1 is between them).<br />
+Step 3: Clue (i): Divya is opposite Esha. Opposite seat 2 is seat \(2+3=5\). So Divya is at seat 5. Note that seat 5 is next to seat 0, so Divya sits just counter-clockwise of Chetan.<br />
+Step 4: Free seats: 1, 3 and 4, for Anil, Bina and Farhan.<br />
+Step 5: Clue (iv): Divya (seat 5) is not a neighbour of Farhan. The neighbours of seat 5 are seats 4 and 0. So Farhan is not at seat 4.<br />
+Step 6: Clue (v): Chetan (seat 0) is not opposite Farhan. Opposite seat 0 is seat 3. So Farhan is not at seat 3.<br />
+Step 7: So Farhan is at seat 1.<br />
+Step 8: Clue (iii): Esha (seat 2) is a neighbour of Anil. Neighbours of seat 2 are seats 1 and 3. Seat 1 is Farhan, so Anil is at seat 3.<br />
+Step 9: Bina takes the last seat, 4.<br />
+Step 10: Opposite seat 4 is seat \(4+3=7\), which is seat \(7-6=1\): Farhan.</p>
+<p>Final arrangement (clockwise): Chetan (0), Farhan (1), Esha (2), Anil (3), Bina (4), Divya (5). All five clues hold, and the arrangement is the only one possible (this was also checked by trying all 120 arrangements by computer).</p>
+<p><strong>Answer:</strong> (A) Farhan.</p>
+<p><strong>Why the other options are wrong:</strong> The three opposite pairs are Chetan–Anil, Farhan–Bina and Esha–Divya. So (B) Anil and (C) Chetan sit opposite each other, and (D) Divya sits opposite Esha; none of them is opposite Bina. A common slip is to read "second person clockwise" as "next to", which puts Esha at seat 1 and gives a different (wrong) picture.</p>
+<p><strong>Revise:</strong> Aptitude Ch 3 — Analytical reasoning (seating arrangements).</p>
+<h3 id="q9-divisible-by-none-of-6-10-15-2-marks-mcq">Q.9 — Divisible by none of 6, 10, 15 (2 marks, MCQ)</h3>
+<p><strong>Question (brief):</strong> How many integers from 1 to 1000 are divisible by none of 6, 10 and 15?</p>
+<p><strong>Key idea:</strong> Inclusion–exclusion. Be careful: every pair of these numbers has LCM 30, and so does the triple.</p>
+<p><strong>Solution:</strong><br />
+Step 1: Let \(A\), \(B\), \(C\) be the sets of numbers in 1..1000 divisible by 6, 10 and 15.<br />
+Step 2: The count of multiples of \(m\) in 1..1000 is \(\lfloor 1000/m\rfloor\). So \(|A|=\lfloor1000/6\rfloor=166\), \(|B|=100\), \(|C|=\lfloor1000/15\rfloor=66\).<br />
+Step 3: A number is divisible by both 6 and 10 exactly when it is divisible by \(\operatorname{lcm}(6,10)=30\). Similarly \(\operatorname{lcm}(6,15)=30\), \(\operatorname{lcm}(10,15)=30\) and \(\operatorname{lcm}(6,10,15)=30\).<br />
+Step 4: Multiples of 30: \(\lfloor1000/30\rfloor=33\). So \(|A\cap B|=|A\cap C|=|B\cap C|=|A\cap B\cap C|=33\).<br />
+Step 5: Inclusion–exclusion:</p>
+<p><span class="math display">\[|A\cup B\cup C|=166+100+66-33-33-33+33=266.\]</span></p>
+<p>Step 6: Numbers divisible by none \(=1000-266=734\).</p>
+<p><strong>Answer:</strong> (B) 734.</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(A) 668 subtracts only the single counts: \(1000-(166+100+66)=668\). It counts multiples of 30 three times.<br />
+(C) 767 forgets to add back the triple term: \(1000-(332-99)=767\).<br />
+(D) 700 is a rough guess with no exact basis.</p>
+<p><strong>Revise:</strong> Probability Ch 1 — Counting (inclusion–exclusion); Aptitude Ch 2 — Number system.</p>
+<h3 id="q10-syllogism-2-marks-mcq">Q.10 — Syllogism (2 marks, MCQ)</h3>
+<p><strong>Question (brief):</strong> All sensors are devices; some devices are fragile; no fragile object is waterproof. Which of I, II, III follow?</p>
+<p><strong>Key idea:</strong> A conclusion follows only if it is true in EVERY picture (Venn diagram) that fits the statements. To reject a conclusion, find one picture where the statements hold but the conclusion fails.</p>
+<p><strong>Solution:</strong><br />
+Step 1: Conclusion II. "Some devices are fragile" gives at least one device \(d\) that is fragile. "No fragile object is waterproof" says \(d\) is not waterproof. So \(d\) is a device that is not waterproof. II follows in every picture.<br />
+Step 2: Conclusion I. Draw the sensors as a small circle inside the devices circle, and put the fragile devices in a part of the devices circle outside the sensors circle. All statements hold, but no sensor is fragile. So I does not follow.<br />
+Step 3: Conclusion III. In the same picture, let every sensor be waterproof (this is allowed, because sensors are not fragile there). All statements hold, but III is false. So III does not follow.</p>
+<p><strong>Answer:</strong> (C) Only conclusion II follows.</p>
+<p><strong>Why the other options are wrong:</strong> (A) misses the valid chain in Step 1. (B) and (D) accept I or III, which are possible but not certain; "some" and "no" statements about devices say nothing definite about the sensors.</p>
+<p><strong>Revise:</strong> Aptitude Ch 3 — Analytical reasoning (syllogisms).</p>
+<h2 id="data-science-and-ai-one-mark-questions">Data Science and AI — one-mark questions</h2>
+<h3 id="q11-arrangements-of-dataset-1-mark-mcq">Q.11 — Arrangements of DATASET (1 mark, MCQ)</h3>
+<p><strong>Question (brief):</strong> Arrange D, A, T, A, S, E, T so that the two A's are not adjacent and the two T's are not adjacent.</p>
+<p><strong>Key idea:</strong> Count all arrangements of a multiset, then remove the bad ones with inclusion–exclusion. "Glue" a pair of equal letters into one block to count arrangements where they are adjacent.</p>
+<p><strong>Solution:</strong><br />
+Step 1: The word has 7 letters: A appears twice, T appears twice, and D, S, E once each.<br />
+Step 2: Total distinct arrangements \(=\frac{7!}{2!\,2!}=\frac{5040}{4}=1260\). (Divide by \(2!\) for each repeated letter, because swapping the two equal letters gives the same word.)<br />
+Step 3: Let \(E_A\) = arrangements where the two A's are adjacent. Glue them into one block "AA". Now we arrange 6 items: AA, D, S, E, T, T, where T repeats. Count \(=\frac{6!}{2!}=360\).<br />
+Step 4: By the same argument, \(|E_T|=360\).<br />
+Step 5: Both pairs adjacent: blocks AA and TT plus D, S, E, which are 5 distinct items. Count \(=5!=120\).<br />
+Step 6: Arrangements with at least one equal pair adjacent \(=|E_A\cup E_T|=360+360-120=600\).<br />
+Step 7: Good arrangements \(=1260-600=660\). (A computer check of all 1260 arrangements gives 660.)</p>
+<p><strong>Answer:</strong> (C) 660.</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(A) 540 \(=1260-720\) forgets to add back the 120 arrangements counted twice.<br />
+(B) 1020 \(=1260-360+120\) removes only one of the two bad sets.<br />
+(D) 900 \(=1260-360\) handles only the T's and forgets the A's.</p>
+<p><strong>Revise:</strong> Probability Ch 1 — Counting (multiset permutations, inclusion–exclusion).</p>
+<h3 id="q12-correlation-of-mathtoken00324x-and-mathtoken00325x-1-mark-mcq">Q.12 — Correlation of \(X+Y\) and \(X-Y\) (1 mark, MCQ)</h3>
+<p><strong>Question (brief):</strong> \(\Var X=4\), \(\Var Y=9\), \(\Cov(X,Y)=-3\). Find \(\operatorname{corr}(X+Y,\,X-Y)\).</p>
+<p><strong>Key idea:</strong> Covariance is bilinear: \(\Cov(aX+bY,\,cX+dY)=ac\Var X+(ad+bc)\Cov(X,Y)+bd\Var Y\). Variances of sums include \(2\Cov\).</p>
+<p><strong>Solution:</strong><br />
+Step 1: Covariance. By bilinearity,</p>
+<p><span class="math display">\[\Cov(X+Y,\,X-Y)=\Cov(X,X)-\Cov(X,Y)+\Cov(Y,X)-\Cov(Y,Y)=\Var X-\Var Y=4-9=-5.\]</span></p>
+<p>(The two middle terms cancel because \(\Cov(X,Y)=\Cov(Y,X)\).)<br />
+Step 2: \(\Var(X+Y)=\Var X+\Var Y+2\Cov(X,Y)=4+9-6=7\).<br />
+Step 3: \(\Var(X-Y)=\Var X+\Var Y-2\Cov(X,Y)=4+9+6=19\).<br />
+Step 4: Correlation \(=\dfrac{\Cov}{\sqrt{\Var(X+Y)\Var(X-Y)}}=\dfrac{-5}{\sqrt{7\times19}}=\dfrac{-5}{\sqrt{133}}\approx-0.434\).</p>
+<p><strong>Answer:</strong> (B) \(-5/\sqrt{133}\).</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(A) \(-5/13\) uses \(\Var(X\pm Y)=4+9=13\) for both, forgetting the \(\pm2\Cov\) term.<br />
+(C) has the wrong sign: \(\Var X&lt;\Var Y\) makes the covariance negative.<br />
+(D) \(-1/2\) is \(\operatorname{corr}(X,Y)=-3/(2\times3)\), the correlation of the original variables, not of the new ones.</p>
+<p><strong>Revise:</strong> Probability Ch 7 — Joint distributions (covariance, correlation, variance of sums).</p>
+<h3 id="q13-rank-of-mathtoken00343x-1-mark-mcq">Q.13 — Rank of \([(i-j)^2]\) (1 mark, MCQ)</h3>
+<p><strong>Question (brief):</strong> \(A\) is \(5\times5\) with \(a_{ij}=(i-j)^2\). Find its rank.</p>
+<p><strong>Key idea:</strong> Expand the formula. If every column is a combination of a few fixed vectors, the rank is at most the number of those vectors.</p>
+<p><strong>Solution:</strong><br />
+Step 1: Expand: \(a_{ij}=(i-j)^2=i^2-2ij+j^2\).<br />
+Step 2: Define three fixed vectors in \(\mathbb{R}^5\): \(u=(1,4,9,16,25)^T\) (entries \(i^2\)), \(v=(1,2,3,4,5)^T\) (entries \(i\)), and \(\mathbf{1}=(1,1,1,1,1)^T\).<br />
+Step 3: The \(j\)-th column of \(A\) has entries \(i^2-2j\cdot i+j^2\) for \(i=1,\dots,5\). So column \(j\) \(=u-2j\,v+j^2\,\mathbf{1}\).<br />
+Step 4: So every column lies in \(\operatorname{span}\{u,v,\mathbf{1}\}\), a space of dimension at most 3. Hence \(\rank A\le3\).<br />
+Step 5: To show the rank is exactly 3, find a \(3\times3\) submatrix with nonzero determinant. Rows 1–3 and columns 1–3 give</p>
+<p><span class="math display">\[\det\begin{bmatrix}0&amp;1&amp;4\\1&amp;0&amp;1\\4&amp;1&amp;0\end{bmatrix}=0\cdot(0-1)-1\cdot(0-4)+4\cdot(1-0)=0+4+4=8\neq0.\]</span></p>
+<p>Step 6: A nonzero \(3\times3\) minor means \(\rank A\ge3\). Together with Step 4, \(\rank A=3\).</p>
+<p><strong>Answer:</strong> (D) 3.</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(A) 1 and (B) 2 — the matrix is not built from one or two vectors; the \(3\times3\) minor is nonzero.<br />
+(C) 5 — a symmetric matrix with a zero diagonal "looks" full, but its columns live in a 3-dimensional space.</p>
+<p><strong>Revise:</strong> Linear Algebra Ch 4 — Vector spaces (rank, column space).</p>
+<h3 id="q14-a-mathtoken00367x-limit-1-mark-mcq">Q.14 — A \(1^\infty\) limit (1 mark, MCQ)</h3>
+<p><strong>Question (brief):</strong> Find \(\lim_{x\to\infty}\left(\frac{x}{x+2}\right)^{3x}\).</p>
+<p><strong>Key idea:</strong> For a limit of the form \(1^\infty\), take logarithms and use the standard limit \(\lim_{u\to0}\frac{\ln(1+u)}{u}=1\).</p>
+<p><strong>Solution:</strong><br />
+Step 1: Let \(L\) be the limit and \(y=\left(\frac{x}{x+2}\right)^{3x}\). Then \(\ln y=3x\ln\frac{x}{x+2}\).<br />
+Step 2: Write \(\frac{x}{x+2}=1-\frac{2}{x+2}\). Let \(u=-\frac{2}{x+2}\); as \(x\to\infty\), \(u\to0\).<br />
+Step 3: \(\ln y=3x\ln(1+u)=3x\cdot u\cdot\frac{\ln(1+u)}{u}\).<br />
+Step 4: \(3x\cdot u=3x\cdot\left(-\frac{2}{x+2}\right)=-\frac{6x}{x+2}\to-6\) as \(x\to\infty\), and \(\frac{\ln(1+u)}{u}\to1\).<br />
+Step 5: So \(\ln y\to-6\times1=-6\), and because \(e^t\) is continuous, \(L=e^{-6}\).</p>
+<p><strong>Answer:</strong> (A) \(e^{-6}\).</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(B) \(e^{6}\) — sign error; the base is less than 1, so the limit must be less than 1.<br />
+(C) \(e^{-2/3}\) — divides 2 by 3 instead of multiplying.<br />
+(D) 1 — assumes "base → 1, so the answer is 1"; but \(1^\infty\) is an indeterminate form.</p>
+<p><strong>Revise:</strong> Calculus Ch 1 — Limits (standard limits, \(1^\infty\) form).</p>
+<h3 id="q15-generator-expressions-1-mark-mcq">Q.15 — Generator expressions (1 mark, MCQ)</h3>
+<p><strong>Question (brief):</strong> <code>g = (n for n in nums if n &gt; 1)</code>; then <code>nums.append(9)</code>; then <code>print(max(g), sum(g))</code>.</p>
+<p><strong>Key idea:</strong> A generator expression is lazy (it produces values only when asked) and it can be used only once. After it is exhausted, it produces nothing.</p>
+<p><strong>Solution:</strong><br />
+Step 1: When <code>g</code> is created, Python makes an iterator over the list object <code>nums</code>, but it does not read any element yet.<br />
+Step 2: <code>nums.append(9)</code> changes the same list object. Now <code>nums</code> is <code>[3, 1, 4, 1, 5, 9]</code>. The iterator inside <code>g</code> will see the new element because it reads the list as it goes.<br />
+Step 3: <code>max(g)</code> pulls every value from <code>g</code>: the elements greater than 1 are 3, 4, 5, 9. So <code>max(g)</code> returns 9, and <code>g</code> is now exhausted.<br />
+Step 4: <code>sum(g)</code> gets no values from the exhausted generator, so it returns the sum of nothing, which is 0.<br />
+Step 5: The output is <code>9 0</code>. (Running the code prints exactly this.)</p>
+<p><strong>Answer:</strong> (D) 9 0.</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(A) 5 12 — assumes the generator copied the list when it was created (so 9 is missed) and that it can be reused.<br />
+(B) 9 21 — sees the 9 correctly but assumes the generator can be run a second time (\(3+4+5+9=21\)).<br />
+(C) 5 0 — knows about exhaustion but misses the appended 9.</p>
+<p><strong>Revise:</strong> DSA Ch 1 — Python core (iterators, generators, references).</p>
+<h3 id="q16-recurrence-mathtoken00391x-1-mark-mcq">Q.16 — Recurrence \(2T(n/4)+\sqrt{n}\) (1 mark, MCQ)</h3>
+<p><strong>Question (brief):</strong> Solve \(T(n)=2T(n/4)+\sqrt n\).</p>
+<p><strong>Key idea:</strong> Master theorem: compare \(f(n)\) with \(n^{\log_b a}\).</p>
+<p><strong>Solution:</strong><br />
+Step 1: Here \(a=2\), \(b=4\), \(f(n)=\sqrt n\).<br />
+Step 2: \(n^{\log_b a}=n^{\log_4 2}\). Since \(4^{1/2}=2\), \(\log_4 2=\frac12\). So \(n^{\log_b a}=n^{1/2}=\sqrt n\).<br />
+Step 3: \(f(n)=\sqrt n=\Theta(n^{\log_b a})\). This is case 2 of the Master theorem, which gives \(T(n)=\Theta(n^{\log_b a}\log n)=\Theta(\sqrt n\log n)\).<br />
+Step 4: Check with a recursion tree: at depth \(i\) there are \(2^i\) subproblems of size \(n/4^i\), each costing \(\sqrt{n/4^i}=\sqrt n/2^i\). So every level costs \(2^i\cdot\sqrt n/2^i=\sqrt n\). There are about \(\log_4 n\) levels, so the total is \(\sqrt n\log_4 n=\Theta(\sqrt n\log n)\).</p>
+<p><strong>Answer:</strong> (B) \(\Theta(\sqrt n\log n)\).</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(A) \(\Theta(\sqrt n)\) — counts only the top level; it would be right if \(f(n)\) grew faster than \(\sqrt n\).<br />
+(C) \(\Theta(n)\) — confuses this with \(T(n)=2T(n/2)+O(1)\) type recurrences.<br />
+(D) \(\Theta(\log^2 n)\) — has no basis here.</p>
+<p><strong>Revise:</strong> DSA Ch 2 — Complexity (Master theorem, recursion trees).</p>
+<h3 id="q17-holistic-measure-1-mark-mcq">Q.17 — Holistic measure (1 mark, MCQ)</h3>
+<p><strong>Question (brief):</strong> Which measure cannot be computed from a bounded number of summaries of the sub-cells?</p>
+<p><strong>Key idea:</strong> Distributive measures combine sub-results directly (SUM, COUNT, MAX, MIN). Algebraic measures combine a fixed number of distributive results (AVERAGE = SUM/COUNT). Holistic measures need all the data (MEDIAN, MODE, RANK).</p>
+<p><strong>Solution:</strong><br />
+Step 1: SUM of a cell = sum of the SUMs of its sub-cells. Distributive.<br />
+Step 2: MAX of a cell = maximum of the MAXes of its sub-cells. Distributive.<br />
+Step 3: AVERAGE of a cell = (total SUM)/(total COUNT); you only need 2 numbers per sub-cell. Algebraic.<br />
+Step 4: MEDIAN: knowing the medians (or any fixed number of summaries) of the sub-cells is not enough. Example: sub-cell 1 = {1, 2, 3} and sub-cell 2 = {4, 5, 100} have medians 2 and 5; the median of all six values is 3.5. If sub-cell 2 were {5, 5, 5}, its median is still 5, but the overall median becomes 4. So the same summaries can give different answers. Holistic.</p>
+<p><strong>Answer:</strong> (B) MEDIAN.</p>
+<p><strong>Why the other options are wrong:</strong> AVERAGE is algebraic (the classic trap, because the average of averages is wrong, but SUM and COUNT together fix that); MAX and SUM are distributive.</p>
+<p><strong>Revise:</strong> DBMS Ch 9 — Data warehousing (measures: distributive, algebraic, holistic).</p>
+<h3 id="q18-equal-depth-binning-smoothing-by-boundaries-1-mark-mcq">Q.18 — Equal-depth binning, smoothing by boundaries (1 mark, MCQ)</h3>
+<p><strong>Question (brief):</strong> Twelve sorted values into 3 equal-frequency bins, then smoothing by bin boundaries. What does 23 become?</p>
+<p><strong>Key idea:</strong> Equal-frequency bins each hold the same number of values. Smoothing by bin boundaries replaces each value by the closer of its bin's minimum and maximum.</p>
+<p><strong>Solution:</strong><br />
+Step 1: 12 values into 3 bins means 4 values per bin.<br />
+Step 2: Bin 1 = {5, 7, 12, 13}, Bin 2 = {18, 22, 23, 30}, Bin 3 = {31, 40, 41, 45}.<br />
+Step 3: 23 is in Bin 2, whose boundaries are 18 and 30.<br />
+Step 4: Distance to 18 is \(23-18=5\); distance to 30 is \(30-23=7\). The nearer boundary is 18.</p>
+<p><strong>Answer:</strong> (C) 18.</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(A) 23.25 is the bin mean \((18+22+23+30)/4=93/4\), which is smoothing by bin means.<br />
+(B) 30 picks the wrong (farther) boundary.<br />
+(D) 22.5 is the bin median \((22+23)/2\), which is smoothing by bin medians.</p>
+<p><strong>Revise:</strong> DBMS Ch 8 — Data transformation (discretization, smoothing).</p>
+<h3 id="q19-regression-from-summary-statistics-1-mark-mcq">Q.19 — Regression from summary statistics (1 mark, MCQ)</h3>
+<p><strong>Question (brief):</strong> \(\bar x=4\), \(\bar y=10\), \(s_x=2\), \(s_y=5\), \(r=0.6\). Predict \(y\) at \(x=6\) with the least-squares line of \(y\) on \(x\).</p>
+<p><strong>Key idea:</strong> The least-squares slope is \(\hat\beta_1=r\,\frac{s_y}{s_x}\), and the fitted line always passes through \((\bar x,\bar y)\).</p>
+<p><strong>Solution:</strong><br />
+Step 1: Slope \(\hat\beta_1=r\frac{s_y}{s_x}=0.6\times\frac52=1.5\). (This follows from \(\hat\beta_1=\frac{S_{xy}}{S_{xx}}\) and \(r=\frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}\).)<br />
+Step 2: The line passes through the means, so \(\hat\beta_0=\bar y-\hat\beta_1\bar x=10-1.5\times4=4\).<br />
+Step 3: Fitted value at \(x=6\): \(\hat y=4+1.5\times6=13\). Equivalently \(\hat y=\bar y+\hat\beta_1(x-\bar x)=10+1.5\times2=13\).</p>
+<p><strong>Answer:</strong> (A) 13.</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(B) 15 uses the slope \(s_y/s_x=2.5\) and forgets the factor \(r\).<br />
+(C) 11.2 uses \(r=0.6\) itself as the slope.<br />
+(D) 10.48 uses \(r\,s_x/s_y=0.24\), which is the slope of the regression of \(x\) on \(y\), not of \(y\) on \(x\).</p>
+<p><strong>Revise:</strong> ML Ch 1 — Simple linear regression.</p>
+<h3 id="q20-laplace-smoothing-in-naive-bayes-1-mark-mcq">Q.20 — Laplace smoothing in naive Bayes (1 mark, MCQ)</h3>
+<p><strong>Question (brief):</strong> Ham has 100 word tokens, vocabulary size 50, "lottery" appears 0 times in ham. Find the add-one estimate of \(P(\text{lottery}\mid\text{ham})\).</p>
+<p><strong>Key idea:</strong> Add-one smoothing adds 1 to the count of every vocabulary word. So the numerator gets \(+1\) and the denominator gets \(+|V|\).</p>
+<p><strong>Solution:</strong><br />
+Step 1: The smoothed estimate is \(P(w\mid c)=\dfrac{\text{count}(w,c)+1}{\sum_{w'}\text{count}(w',c)+|V|}\).<br />
+Step 2: Here count(lottery, ham) = 0, the total ham count is 100, and \(|V|=50\).<br />
+Step 3: \(P=\dfrac{0+1}{100+50}=\dfrac{1}{150}\).<br />
+Step 4: Sanity check: after adding 1 to all 50 counts, the total becomes 150, and the 50 smoothed probabilities still add up to 1.</p>
+<p><strong>Answer:</strong> (D) \(1/150\).</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(A) 0 is the unsmoothed estimate. It would make the whole product of probabilities 0 for any email containing "lottery" — the problem smoothing exists to fix.<br />
+(B) \(1/101\) adds 1 to the denominator instead of \(|V|\); the probabilities would then not sum to 1.<br />
+(C) \(1/51\) forgets the 100 real tokens in the denominator.</p>
+<p><strong>Revise:</strong> ML Ch 6 — Naive Bayes (Laplace smoothing).</p>
+<h3 id="q21-which-search-is-optimal-with-unequal-costs-1-mark-mcq">Q.21 — Which search is optimal with unequal costs? (1 mark, MCQ)</h3>
+<p><strong>Question (brief):</strong> Positive but unequal step costs. Which search always returns a least-cost path?</p>
+<p><strong>Key idea:</strong> Uniform-cost search expands nodes in increasing order of path cost \(g(n)\). With positive costs, the first time a goal is removed from the frontier, its path is the cheapest.</p>
+<p><strong>Solution:</strong><br />
+Step 1: UCS keeps a priority queue ordered by \(g(n)\) and tests for the goal when a node is removed (not when it is added).<br />
+Step 2: Suppose the goal is removed with cost \(C\). Every node still in the frontier has cost at least \(C\), and all step costs are positive, so any other path to the goal costs at least \(C\). So \(C\) is optimal.<br />
+Step 3: BFS and iterative deepening find the path with the fewest steps, which is the cheapest path only if every step has the same cost. Example: path S→G with cost 10 vs S→A→G with cost 1 + 1 = 2; BFS returns S→G (1 step, cost 10).<br />
+Step 4: Greedy best-first uses only the heuristic \(h(n)\) and ignores the cost already paid, so it can return an expensive path.</p>
+<p><strong>Answer:</strong> (C) Uniform-cost search.</p>
+<p><strong>Why the other options are wrong:</strong> (A) and (B) are optimal only for equal step costs (fewest steps ≠ least cost). (D) is neither optimal nor, in general, complete.</p>
+<p><strong>Revise:</strong> AI Ch 1 — Uninformed search (BFS, IDDFS, UCS properties).</p>
+<h3 id="q22-entailment-by-model-checking-1-mark-mcq">Q.22 — Entailment by model checking (1 mark, MCQ)</h3>
+<p><strong>Question (brief):</strong> \(KB=(p\lor q)\land(q\Rightarrow r)\land(r\Rightarrow p)\). Which sentence is entailed?</p>
+<p><strong>Key idea:</strong> \(KB\models\alpha\) means \(\alpha\) is true in every model (truth assignment) in which \(KB\) is true. List the models of \(KB\) and check.</p>
+<p><strong>Solution:</strong><br />
+Step 1: Case \(p=0\). Then \(p\lor q\) forces \(q=1\). Then \(q\Rightarrow r\) forces \(r=1\). Then \(r\Rightarrow p\) is \(1\Rightarrow0\), which is false. So there is no model with \(p=0\).<br />
+Step 2: Case \(p=1\). Then \(p\lor q\) and \(r\Rightarrow p\) are true automatically. Only \(q\Rightarrow r\) remains: it rules out \(q=1,r=0\). So the models are \((p,q,r)=(1,0,0),(1,0,1),(1,1,1)\).<br />
+Step 3: Check each option in all three models:</p>
+<table>
+<thead>
+<tr>
+<th>Model \((p,q,r)\)</th>
+<th>\(q\)</th>
+<th>\(p\)</th>
+<th>\(r\)</th>
+<th>\(\lnot q\)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(1, 0, 0)</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>(1, 0, 1)</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>(1, 1, 1)</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Step 4: Only \(p\) is true in all models of \(KB\).</p>
+<p><strong>Answer:</strong> (B) \(p\).</p>
+<p><strong>Why the other options are wrong:</strong> \(q\) and \(r\) are false in the model (1, 0, 0); \(\lnot q\) is false in the model (1, 1, 1). Each is <em>consistent</em> with \(KB\) (true in some model) but not <em>entailed</em> (true in all).</p>
+<p><strong>Revise:</strong> AI Ch 4 — Propositional logic (models, entailment).</p>
+<h3 id="q23-variance-and-independence-facts-1-mark-msq">Q.23 — Variance and independence facts (1 mark, MSQ)</h3>
+<p><strong>Question (brief):</strong> Which statements about \(X,Y\) with finite positive variances are always true?</p>
+<p><strong>Key idea:</strong> \(\Var(X\pm Y)=\Var X+\Var Y\pm2\Cov(X,Y)\); independence implies zero covariance, but not the other way round; \(|\Cov(X,Y)|\le\sigma_X\sigma_Y\) (Cauchy–Schwarz).</p>
+<p><strong>Solution:</strong><br />
+Step 1: (A) \(\Var(X+Y)=\Var X+\Var Y+2\Cov(X,Y)\). This equals \(\Var X+\Var Y\) only if \(\Cov(X,Y)=0\). Counterexample: \(Y=X\) gives \(\Var(2X)=4\Var X\neq2\Var X\). Not always true.<br />
+Step 2: (B) If \(X\) and \(Y\) are independent, the joint density (or PMF) factorises, \(f(x,y)=f_X(x)f_Y(y)\), so \(\E[XY]=\iint xy\,f_X(x)f_Y(y)\,dx\,dy=\left(\int xf_X\right)\left(\int yf_Y\right)=\E X\,\E Y\). Always true.<br />
+Step 3: (C) \(\Var(X-Y)=\sigma_X^2+\sigma_Y^2-2\Cov(X,Y)\). By Cauchy–Schwarz, \(-\Cov(X,Y)\le|\Cov(X,Y)|\le\sigma_X\sigma_Y\). So \(\Var(X-Y)\le\sigma_X^2+\sigma_Y^2+2\sigma_X\sigma_Y=(\sigma_X+\sigma_Y)^2\). Always true.<br />
+Step 4: (D) Counterexample: \(X\) uniform on \(\{-1,0,1\}\) and \(Y=X^2\). Then \(\E X=0\) and \(\E[XY]=\E[X^3]=\frac{-1+0+1}{3}=0\), so \(\Cov=0-0\cdot\E Y=0\). But \(Y\) is a function of \(X\): \(P(Y=0\mid X=0)=1\neq P(Y=0)=\frac13\). Not independent.</p>
+<p><strong>Answer:</strong> B, C.</p>
+<p><strong>Why the other options are wrong:</strong> (A) forgets the covariance term. (D) reverses the true implication "independent ⇒ uncorrelated"; zero covariance only rules out a <em>linear</em> relationship.</p>
+<p><strong>Revise:</strong> Probability Ch 7 — Joint distributions (covariance, independence, Cauchy–Schwarz).</p>
+<h3 id="q24-skew-symmetric-matrices-1-mark-msq">Q.24 — Skew-symmetric matrices (1 mark, MSQ)</h3>
+<p><strong>Question (brief):</strong> \(A\neq0\) is \(3\times3\) real with \(A^T=-A\). Which statements hold?</p>
+<p><strong>Key idea:</strong> Use only transposes and determinants: a \(1\times1\) matrix equals its own transpose; \(\det(A^T)=\det A\); \(\det(cA)=c^n\det A\).</p>
+<p><strong>Solution:</strong><br />
+Step 1: (A) \(x^TAx\) is a \(1\times1\) matrix (a number), so it equals its transpose: \(x^TAx=(x^TAx)^T=x^TA^Tx=x^T(-A)x=-x^TAx\). A number equal to its own negative is 0. True.<br />
+Step 2: (C) \(\det A=\det(A^T)=\det(-A)=(-1)^3\det A=-\det A\). So \(2\det A=0\) and \(\det A=0\). True. (This needs the size to be odd.)<br />
+Step 3: (D) Suppose \((I+A)v=0\) for some vector \(v\). Then \(Av=-v\). Multiply on the left by \(v^T\): \(v^TAv=-v^Tv\). By (A), \(v^TAv=0\), so \(v^Tv=0\), which means \(v=0\). So the only solution of \((I+A)v=0\) is \(v=0\), and \(I+A\) is invertible. True.<br />
+Step 4: (B) \((A^2)^T=(A^T)^2=(-A)^2=A^2\), so \(A^2\) is symmetric. If it were also skew-symmetric, then \(A^2=-A^2\), so \(A^2=0\). But \(A^2=-A^TA\), and the trace of \(A^TA\) is the sum of the squares of all entries of \(A\), which is positive for \(A\neq0\). So \(A^2\neq0\), and \(A^2\) is not skew-symmetric. False.</p>
+<p><strong>Answer:</strong> A, C, D.</p>
+<p><strong>Why the other options are wrong:</strong> (B) the square of a skew-symmetric matrix is symmetric (for example, \(A=\begin{bmatrix}0&amp;1&amp;0\\-1&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\) gives \(A^2=\operatorname{diag}(-1,-1,0)\)). A common trap is to also reject (D) by thinking "skew matrices are singular, so \(I+A\) may be singular"; the argument in Step 3 shows it never is.</p>
+<p><strong>Revise:</strong> Linear Algebra Ch 1 — Matrices (special matrices); Ch 3 — Determinants.</p>
+<h3 id="q25-valid-max-heaps-1-mark-msq">Q.25 — Valid max-heaps (1 mark, MSQ)</h3>
+<p><strong>Question (brief):</strong> Which level-order arrays are max-heaps?</p>
+<p><strong>Key idea:</strong> A max-heap only requires every parent to be at least as large as each of its own children. Nodes in different branches need not be ordered.</p>
+<p><strong>Solution:</strong><br />
+Step 1: With 7 elements, the parents are indices 1, 2, 3, with children (2, 3), (4, 5), (6, 7).<br />
+Step 2: (A) [50, 45, 40, 20, 46, 30, 10]: index 2 holds 45 and its child at index 5 holds 46. \(45&lt;46\). Not a heap.<br />
+Step 3: (B) [50, 30, 40, 10, 20, 35, 25]: 50 ≥ 30, 40; 30 ≥ 10, 20; 40 ≥ 35, 25. Heap.<br />
+Step 4: (C) [50, 20, 45, 15, 10, 48, 30]: index 3 holds 45 and its child at index 6 holds 48. Not a heap.<br />
+Step 5: (D) [50, 40, 30, 35, 10, 20, 25]: 50 ≥ 40, 30; 40 ≥ 35, 10; 30 ≥ 20, 25. Heap. Note that 35 (level 3) is larger than 30 (level 2); this is allowed because 30 is not its parent.</p>
+<p><strong>Answer:</strong> B, D.</p>
+<p><strong>Why the other options are wrong:</strong> (A) and (C) each break the parent–child rule once. The trap is to reject (D) because the array is not "sorted level by level"; a heap needs no such order.</p>
+<p><strong>Revise:</strong> DSA Ch 5 — Trees (binary heaps).</p>
+<h3 id="q26-sorting-and-inversions-1-mark-msq">Q.26 — Sorting and inversions (1 mark, MSQ)</h3>
+<p><strong>Question (brief):</strong> An array of \(n\) distinct numbers has \(k\) inversions. Which statements about insertion sort, bubble sort and merge sort always hold?</p>
+<p><strong>Key idea:</strong> Swapping two adjacent elements that are out of order removes exactly one inversion and creates none. A sorted array has 0 inversions.</p>
+<p><strong>Solution:</strong><br />
+Step 1: Fact: if \(A[i]&gt;A[i+1]\) and we swap them, the pair \((i,i+1)\) stops being an inversion; every other pair keeps its relative order. So the inversion count drops by exactly 1.<br />
+Step 2: (A) Each shift in insertion sort moves the key one place left past a larger element: that is an adjacent swap of an out-of-order pair. It removes one inversion. Sorting ends with 0 inversions, and no step ever adds one, so there are exactly \(k\) shifts. True.<br />
+Step 3: (C) Bubble sort swaps only adjacent out-of-order pairs, so the same argument gives exactly \(k\) swaps. True.<br />
+Step 4: (D) In insertion sort, every comparison either causes a shift (at most \(k\) such comparisons in total) or stops the inner loop for the current key (at most one such comparison per key, and there are \(n-1\) keys to insert). So comparisons \(\le k+(n-1)\). True.<br />
+Step 5: (B) Merge sort's comparisons do not depend on inversions that way. An already sorted array of 2 elements has \(k=0\), but merging [1] and [2] needs 1 comparison. False.<br />
+Step 6: A computer check over all permutations of sizes 1 to 6 confirmed (A), (C), (D) every time and found counterexamples to (B).</p>
+<p><strong>Answer:</strong> A, C, D.</p>
+<p><strong>Why the other options are wrong:</strong> (B) confuses "work done by adjacent-swap algorithms" with merge sort, which compares elements even when they are already in order (at least about \(\frac n2\log_2 n\) comparisons).</p>
+<p><strong>Revise:</strong> DSA Ch 8 — Sorting (inversions, exact counts).</p>
+<h3 id="q27-null-in-sql-1-mark-msq">Q.27 — NULL in SQL (1 mark, MSQ)</h3>
+<p><strong>Question (brief):</strong> T(x) = {1, 2, NULL}. Which queries return 2?</p>
+<p><strong>Key idea:</strong> Any comparison with NULL is UNKNOWN. WHERE keeps a row only when the condition is TRUE. <code>COUNT(x)</code> skips NULLs; <code>COUNT(*)</code> counts rows.</p>
+<p><strong>Solution:</strong><br />
+Step 1: (A) <code>NOT (x &gt; 1)</code>. Row 1: \(1&gt;1\) is FALSE, NOT FALSE = TRUE, kept. Row 2: \(2&gt;1\) TRUE, NOT TRUE = FALSE. Row NULL: NULL &gt; 1 is UNKNOWN, NOT UNKNOWN = UNKNOWN, not kept. Result 1.<br />
+Step 2: (B) <code>COUNT(x)</code> counts non-NULL values: 1 and 2. Result 2.<br />
+Step 3: (C) <code>x NOT IN (3, NULL)</code> means <code>x &lt;&gt; 3 AND x &lt;&gt; NULL</code>. The part <code>x &lt;&gt; NULL</code> is UNKNOWN for every row. For row 1: TRUE AND UNKNOWN = UNKNOWN. Same for row 2 and the NULL row. No row is kept. Result 0.<br />
+Step 4: (D) <code>x = 1 OR x &lt;&gt; 1</code>. Row 1: TRUE. Row 2: FALSE OR TRUE = TRUE. Row NULL: UNKNOWN OR UNKNOWN = UNKNOWN, not kept. Result 2.<br />
+Step 5: Running all four queries in SQLite and DuckDB gave 1, 2, 0, 2.</p>
+<p><strong>Answer:</strong> B, D.</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(A) looks like it keeps "1 and NULL" (2 rows), but NOT of UNKNOWN is still UNKNOWN.<br />
+(C) looks like it keeps all three rows (or at least 1 and 2), but a NULL inside a NOT IN list makes the condition never TRUE.<br />
+The trap in (D) goes the other way: it looks like a tautology that keeps 3 rows, but the NULL row is dropped.</p>
+<p><strong>Revise:</strong> DBMS Ch 5 — SQL (NULL, three-valued logic, aggregates).</p>
+<h3 id="q28-metrics-as-the-threshold-rises-1-mark-msq">Q.28 — Metrics as the threshold rises (1 mark, MSQ)</h3>
+<p><strong>Question (brief):</strong> Predict positive when \(s(x)\ge t\). As \(t\) increases, which statements always hold?</p>
+<p><strong>Key idea:</strong> Raising \(t\) makes the set of predicted positives smaller: every example predicted positive at the higher threshold was also positive at the lower one. So TP and FP can only go down.</p>
+<p><strong>Solution:</strong><br />
+Step 1: Let \(P\) and \(N\) be the (fixed) numbers of actual positives and negatives.<br />
+Step 2: (A) Recall \(=TP/P\). TP can only decrease as \(t\) rises, and \(P\) is fixed, so recall never increases. True.<br />
+Step 3: (C) FPR \(=FP/N\). FP can only decrease, so FPR never increases. True.<br />
+Step 4: (B) Precision \(=TP/(TP+FP)\) has both numerator and denominator changing. Counterexample: scores with labels 0.9 (+), 0.8 (−), 0.7 (+), 0.6 (+), 0.5 (−), 0.4 (−). At \(t=0.6\): predicted positives are the top four, TP = 3, FP = 1, precision = 0.75. At \(t=0.75\): top two, TP = 1, FP = 1, precision = 0.5. Precision went down. False.<br />
+Step 5: (D) Same example: accuracy at \(t=0.6\) is (TP + TN)/6 = (3 + 2)/6 = 5/6; at \(t=0.75\), TN = 2, TP = 1, so accuracy = 3/6. Accuracy went down. False.</p>
+<p><strong>Answer:</strong> A, C.</p>
+<p><strong>Why the other options are wrong:</strong> (B) is the common belief "higher threshold ⇒ higher precision"; it is true <em>on average</em> in many data sets but not always. (D) accuracy can move either way.</p>
+<p><strong>Revise:</strong> ML Ch 14 — Evaluation metrics (precision, recall, ROC).</p>
+<h3 id="q29-updating-a-variance-1-mark-nat">Q.29 — Updating a variance (1 mark, NAT)</h3>
+<p><strong>Question (brief):</strong> 5 values, mean 10, variance 4. Add the value 16. New variance?</p>
+<p><strong>Key idea:</strong> Use \(\sum x^2=n(\text{variance}+\text{mean}^2)\), which follows from variance \(=\frac1n\sum x^2-\bar x^2\).</p>
+<p><strong>Solution:</strong><br />
+Step 1: Original sum \(\sum x=5\times10=50\).<br />
+Step 2: From variance \(=\frac1n\sum x^2-\bar x^2\): \(\sum x^2=n(\text{variance}+\bar x^2)=5(4+100)=520\).<br />
+Step 3: Add 16: new \(\sum x=66\), new \(\sum x^2=520+256=776\), new \(n=6\).<br />
+Step 4: New mean \(=66/6=11\).<br />
+Step 5: New variance \(=\frac{776}{6}-11^2=129.333-121=8.333\).</p>
+<p><strong>Answer:</strong> 8.33 (accepted range 8.32 to 8.34).</p>
+<p><strong>Common mistakes:</strong> keeping the old mean 10 (gives \((20+36)/6=9.33\)), or just adding \((16-10)^2/6\) to 4.</p>
+<p><strong>Revise:</strong> Probability Ch 8 — Descriptive statistics (variance shortcut).</p>
+<h3 id="q30-poisson-at-least-two-calls-1-mark-nat">Q.30 — Poisson: at least two calls (1 mark, NAT)</h3>
+<p><strong>Question (brief):</strong> \(P(X=0)=0.2\) for a Poisson count \(X\). Find \(P(X\ge2)\).</p>
+<p><strong>Key idea:</strong> \(P(X=k)=e^{-\lambda}\lambda^k/k!\). First find \(\lambda\) from \(P(X=0)\).</p>
+<p><strong>Solution:</strong><br />
+Step 1: \(P(X=0)=e^{-\lambda}=0.2\), so \(\lambda=-\ln0.2=\ln5\approx1.6094\).<br />
+Step 2: \(P(X=1)=\lambda e^{-\lambda}=1.6094\times0.2=0.3219\).<br />
+Step 3: \(P(X\ge2)=1-P(X=0)-P(X=1)=1-0.2-0.3219=0.4781\).</p>
+<p><strong>Answer:</strong> 0.48 (accepted range 0.47 to 0.49).</p>
+<p><strong>Revise:</strong> Probability Ch 5 — Discrete distributions (Poisson).</p>
+<h3 id="q31-dimension-of-a-space-of-matrices-1-mark-nat">Q.31 — Dimension of a space of matrices (1 mark, NAT)</h3>
+<p><strong>Question (brief):</strong> \(3\times3\) real symmetric matrices with every row sum 0 and trace 0. Find the dimension.</p>
+<p><strong>Key idea:</strong> Write a general matrix of the space with as few free parameters as possible. The number of free parameters (if they are independent) is the dimension.</p>
+<p><strong>Solution:</strong><br />
+Step 1: A symmetric \(3\times3\) matrix is fixed by its 3 off-diagonal entries and 3 diagonal entries. Call the off-diagonal entries \(a_{12}=p\), \(a_{13}=q\), \(a_{23}=s\).<br />
+Step 2: Row sums zero decide the diagonal: row 1: \(a_{11}+p+q=0\), so \(a_{11}=-(p+q)\). Row 2: \(p+a_{22}+s=0\), so \(a_{22}=-(p+s)\). Row 3: \(q+s+a_{33}=0\), so \(a_{33}=-(q+s)\).<br />
+Step 3: So the symmetric zero-row-sum matrices are</p>
+<p><span class="math display">\[\begin{bmatrix}-(p+q)&amp;p&amp;q\\ p&amp;-(p+s)&amp;s\\ q&amp;s&amp;-(q+s)\end{bmatrix},\]</span></p>
+<p>with 3 free parameters \(p,q,s\) (dimension 3).<br />
+Step 4: Trace \(=-(p+q)-(p+s)-(q+s)=-2(p+q+s)\). Trace zero means \(p+q+s=0\), one more independent linear condition.<br />
+Step 5: So the dimension is \(3-1=2\). A basis: \((p,q,s)=(1,-1,0)\) and \((1,0,-1)\).</p>
+<p><strong>Answer:</strong> 2.</p>
+<p><strong>Common mistakes:</strong> \(6-3-1=2\) happens to be right here, but only because the conditions are independent; students who count "symmetric = 6, minus 3 row sums, minus trace, minus 3 column sums" get \(-1\). For a symmetric matrix the column sums equal the row sums, so they are not new conditions.</p>
+<p><strong>Revise:</strong> Linear Algebra Ch 4 — Vector spaces (subspaces, dimension).</p>
+<h3 id="q32-minimum-of-mathtoken00625x-1-mark-nat">Q.32 — Minimum of \(x\ln x\) (1 mark, NAT)</h3>
+<p><strong>Question (brief):</strong> Minimise \(f(x)=x\ln x\) for \(x&gt;0\).</p>
+<p><strong>Key idea:</strong> Find the critical point, check it with the second derivative, and check the behaviour at the ends of the domain.</p>
+<p><strong>Solution:</strong><br />
+Step 1: Product rule: \(f'(x)=1\cdot\ln x+x\cdot\frac1x=\ln x+1\).<br />
+Step 2: \(f'(x)=0\) gives \(\ln x=-1\), so \(x=e^{-1}\).<br />
+Step 3: \(f''(x)=\frac1x&gt;0\) for all \(x&gt;0\), so \(f\) is convex and \(x=1/e\) is the global minimum.<br />
+Step 4: \(f(1/e)=\frac1e\ln\frac1e=\frac1e\cdot(-1)=-\frac1e\approx-0.3679\).<br />
+Step 5: Ends: as \(x\to0^+\), \(x\ln x\to0\); as \(x\to\infty\), \(f\to\infty\). Both are larger than \(-0.368\), as they must be.</p>
+<p><strong>Answer:</strong> −0.37 (accepted range −0.37 to −0.36).</p>
+<p><strong>Revise:</strong> Calculus Ch 5 — Maxima and minima.</p>
+<h3 id="q33-recursion-tracing-counting-1-bits-1-mark-nat">Q.33 — Recursion tracing: counting 1-bits (1 mark, NAT)</h3>
+<p><strong>Question (brief):</strong> <code>f(n) = f(n // 2) + n % 2</code> with <code>f(0)=0</code>, <code>f(1)=1</code>. Print \(\sum_{i=0}^{19}f(i)\).</p>
+<p><strong>Key idea:</strong> <code>n % 2</code> is the last binary digit of \(n\), and <code>n // 2</code> removes that digit. So \(f(n)\) adds up the binary digits: it is the number of 1-bits in \(n\).</p>
+<p><strong>Solution:</strong><br />
+Step 1: Check small values: \(f(2)=f(1)+0=1\) (binary 10), \(f(3)=f(1)+1=2\) (binary 11), \(f(6)=f(3)+0=2\) (binary 110).<br />
+Step 2: For \(i=0,\dots,15\): each number is a 4-bit string, and each of the 4 bit positions is 1 in exactly half of the 16 numbers, that is, 8 times. Total 1-bits \(=4\times8=32\).<br />
+Step 3: For \(i=16,\dots,19\) (binary 10000, 10001, 10010, 10011): 1-bits are 1, 2, 2, 3, total 8.<br />
+Step 4: Sum \(=32+8=40\). Running the program prints 40.</p>
+<p><strong>Answer:</strong> 40.</p>
+<p><strong>Revise:</strong> DSA Ch 1 — Python core (recursion, integer division and remainder).</p>
+<h3 id="q34-block-accesses-with-a-primary-index-1-mark-nat">Q.34 — Block accesses with a primary index (1 mark, NAT)</h3>
+<p><strong>Question (brief):</strong> 30,000 records of 100 bytes in 1024-byte blocks (unspanned); sparse primary index, entries 15 bytes. Worst-case block accesses for one search?</p>
+<p><strong>Key idea:</strong> Blocking factor = ⌊block size / entry size⌋. A sparse index has one entry per data block. Binary search on \(b\) blocks needs at most \(\lceil\log_2 b\rceil\) block reads (here equal to \(\lfloor\log_2 b\rfloor+1\)); then one more read for the data block.</p>
+<p><strong>Solution:</strong><br />
+Step 1: Data blocking factor \(=\lfloor1024/100\rfloor=10\) records per block.<br />
+Step 2: Number of data blocks \(=\lceil30000/10\rceil=3000\).<br />
+Step 3: The sparse index has one entry per data block: 3000 entries.<br />
+Step 4: Index entry size \(=9+6=15\) bytes, so index blocking factor \(=\lfloor1024/15\rfloor=68\).<br />
+Step 5: Index blocks \(=\lceil3000/68\rceil=\lceil44.1\rceil=45\).<br />
+Step 6: Binary search on 45 blocks: \(\lceil\log_2 45\rceil=6\) (since \(2^5=32&lt;45\le64=2^6\)).<br />
+Step 7: Plus 1 access for the data block: \(6+1=7\).</p>
+<p><strong>Answer:</strong> 7.</p>
+<p><strong>Common mistakes:</strong> using 1024/15 = 68.27 without the floor; forgetting the final data-block read (answer 6); or doing binary search on the data file, \(\lceil\log_2 3000\rceil=12\), which is what the index is meant to avoid.</p>
+<p><strong>Revise:</strong> DBMS Ch 7 — File organization and indexing.</p>
+<h3 id="q35-bayes-lda-threshold-with-unequal-priors-1-mark-nat">Q.35 — Bayes / LDA threshold with unequal priors (1 mark, NAT)</h3>
+<p><strong>Question (brief):</strong> Class 1: \(N(0,4)\), prior 0.8. Class 2: \(N(4,4)\), prior 0.2. Decide class 2 when \(x&gt;t\). Find \(t\).</p>
+<p><strong>Key idea:</strong> The Bayes rule picks the class with the larger \(\pi_k f_k(x)\). With equal variances, the squared terms cancel and the boundary is linear. Unequal priors shift the boundary away from the more likely class.</p>
+<p><strong>Solution:</strong><br />
+Step 1: Choose class 2 when \(0.2\,f_2(x)&gt;0.8\,f_1(x)\), where \(f_k(x)=\frac{1}{\sqrt{8\pi}}e^{-(x-\mu_k)^2/8}\) (variance 4, so \(2\sigma^2=8\)).<br />
+Step 2: The constant \(\frac{1}{\sqrt{8\pi}}\) is the same on both sides and cancels. Take logs: \(\ln0.2-\frac{(x-4)^2}{8}&gt;\ln0.8-\frac{x^2}{8}\).<br />
+Step 3: Move terms: \(\frac{x^2-(x-4)^2}{8}&gt;\ln0.8-\ln0.2=\ln4\).<br />
+Step 4: Expand: \(x^2-(x^2-8x+16)=8x-16\). So \(\frac{8x-16}{8}=x-2&gt;\ln4\).<br />
+Step 5: So \(t=2+\ln4=2+1.3863=3.3863\).<br />
+Step 6: Sanity check: with equal priors \(t\) would be the midpoint 2. Class 1 is more likely a priori, so we need stronger evidence (\(x\) further right) before choosing class 2. \(t&gt;2\) is correct.</p>
+<p><strong>Answer:</strong> 3.39 (accepted range 3.38 to 3.40).</p>
+<p><strong>Common mistakes:</strong> answering 2 (ignoring priors), or \(2-\ln4\) (shifting the wrong way), or forgetting the factor \(\sigma^2/(\mu_2-\mu_1)=4/4=1\) in the general formula \(t=\frac{\mu_1+\mu_2}{2}+\frac{\sigma^2}{\mu_2-\mu_1}\ln\frac{\pi_1}{\pi_2}\).</p>
+<p><strong>Revise:</strong> ML Ch 7 — Linear discriminant analysis.</p>
+<h2 id="data-science-and-ai-two-mark-questions">Data Science and AI — two-mark questions</h2>
+<h3 id="q36-defective-items-posterior-predictive-2-marks-mcq">Q.36 — Defective items: posterior predictive (2 marks, MCQ)</h3>
+<p><strong>Question (brief):</strong> Good state (prob 0.8, defect rate 0.05) or bad state (0.2, defect rate 0.3). The first two items are defective. Find the probability that the third is defective.</p>
+<p><strong>Key idea:</strong> The items are independent only <em>given the state</em>. Seeing defects changes our belief about the state (Bayes theorem), and the prediction for the next item uses that updated belief (total probability).</p>
+<p><strong>Solution:</strong><br />
+Step 1: Let \(G\) = good state, \(B\) = bad state, and \(D_i\) = item \(i\) is defective.<br />
+Step 2: Given the state, items are independent, so \(P(D_1D_2\mid G)=0.05^2=0.0025\) and \(P(D_1D_2\mid B)=0.3^2=0.09\).<br />
+Step 3: Total probability: \(P(D_1D_2)=0.8\times0.0025+0.2\times0.09=0.002+0.018=0.020\).<br />
+Step 4: Bayes theorem: \(P(B\mid D_1D_2)=\dfrac{0.2\times0.09}{0.020}=\dfrac{0.018}{0.020}=0.9\), so \(P(G\mid D_1D_2)=0.1\).<br />
+Step 5: Given the state, \(D_3\) is independent of \(D_1,D_2\). So by total probability (conditioned on \(D_1D_2\)):</p>
+<p><span class="math display">\[P(D_3\mid D_1D_2)=P(D_3\mid B)\,P(B\mid D_1D_2)+P(D_3\mid G)\,P(G\mid D_1D_2)=0.3\times0.9+0.05\times0.1=0.27+0.005=0.275.\]</span></p>
+<p><strong>Answer:</strong> (C) 0.275.</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(A) 0.100 is the prior chance of a defect, \(0.8\times0.05+0.2\times0.3\). It ignores the evidence, as if the items were independent without conditioning on the state.<br />
+(B) 0.300 assumes the machine is certainly bad after two defects; the posterior is 0.9, not 1.<br />
+(D) 0.900 is \(P(\text{bad}\mid D_1D_2)\), the answer to a different question.</p>
+<p><strong>Revise:</strong> Probability Ch 3 — Conditional probability (Bayes, total probability, conditional independence).</p>
+<h3 id="q37-variance-of-the-number-of-buyers-2-marks-mcq">Q.37 — Variance of the number of buyers (2 marks, MCQ)</h3>
+<p><strong>Question (brief):</strong> \(N\sim\text{Poisson}(4)\) customers, each buys with probability \(1/4\) independently. Find \(\Var(X)\), where \(X\) is the number of buyers.</p>
+<p><strong>Key idea:</strong> Law of total variance: \(\Var(X)=\E[\Var(X\mid N)]+\Var(\E[X\mid N])\). (Or: thinning a Poisson process gives a Poisson count.)</p>
+<p><strong>Solution:</strong><br />
+Step 1: Given \(N=n\), \(X\) is Binomial\((n,p)\) with \(p=\frac14\). So \(\E[X\mid N]=Np\) and \(\Var(X\mid N)=Np(1-p)\).<br />
+Step 2: For a Poisson(4) variable, \(\E N=4\) and \(\Var N=4\).<br />
+Step 3: First term: \(\E[\Var(X\mid N)]=p(1-p)\E N=\frac14\cdot\frac34\cdot4=0.75\).<br />
+Step 4: Second term: \(\Var(\E[X\mid N])=\Var(pN)=p^2\Var N=\frac1{16}\cdot4=0.25\).<br />
+Step 5: \(\Var(X)=0.75+0.25=1\).<br />
+Step 6: Check with a known fact: a Poisson\((\lambda)\) count in which each item is kept with probability \(p\) gives a Poisson\((\lambda p)\) count. Here \(X\sim\text{Poisson}(1)\), whose variance is 1. A simulation with 400,000 runs gave 0.998.</p>
+<p><strong>Answer:</strong> (B) 1.</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(A) 0.75 treats \(N\) as fixed at its mean 4 and uses the binomial variance \(4\cdot\frac14\cdot\frac34\). It misses the extra spread that comes from \(N\) itself being random (the 0.25).<br />
+(C) 3 is \(\E N(1-p)\), the mean number of non-buyers.<br />
+(D) 4 is \(\Var N\); it ignores the thinning.</p>
+<p><strong>Revise:</strong> Probability Ch 7 — Joint distributions (law of total variance); Ch 5 — Poisson.</p>
+<h3 id="q38-a-system-with-two-parameters-2-marks-mcq">Q.38 — A system with two parameters (2 marks, MCQ)</h3>
+<p><strong>Question (brief):</strong> \(x+y+az=1\), \(x+ay+z=1\), \(ax+y+z=b\). When does it have a unique solution, no solution, or infinitely many solutions?</p>
+<p><strong>Key idea:</strong> If \(\det(\text{coefficient matrix})\neq0\), the solution is unique. At each value of \(a\) that makes the determinant zero, compare the rank of the coefficient matrix with the rank of the augmented matrix.</p>
+<p><strong>Solution:</strong><br />
+Step 1: Coefficient matrix \(M=\begin{bmatrix}1&amp;1&amp;a\\1&amp;a&amp;1\\a&amp;1&amp;1\end{bmatrix}\). Expand along the first row:</p>
+<p><span class="math display">\[\det M=1\,(a\cdot1-1\cdot1)-1\,(1\cdot1-1\cdot a)+a\,(1\cdot1-a\cdot a)=(a-1)+(a-1)+a(1-a^2).\]</span></p>
+<p>Step 2: Factor: \(2(a-1)+a(1-a)(1+a)=(a-1)\,[\,2-a(1+a)\,]=(a-1)(2-a-a^2)=-(a-1)(a^2+a-2)=-(a-1)^2(a+2)\).<br />
+Step 3: So \(\det M=0\) exactly when \(a=1\) or \(a=-2\). For every other \(a\), there is exactly one solution (for every \(b\)).<br />
+Step 4: Case \(a=1\): all three equations have left side \(x+y+z\). The system reads \(x+y+z=1\), \(x+y+z=1\), \(x+y+z=b\). If \(b=1\), it is one equation in three unknowns: infinitely many solutions. If \(b\neq1\), the equations contradict: no solution.<br />
+Step 5: Case \(a=-2\): the equations are \(x+y-2z=1\), \(x-2y+z=1\), \(-2x+y+z=b\). Add all three: the left sides add to \(0x+0y+0z=0\), so we need \(1+1+b=0\), that is, \(b=-2\). If \(b\neq-2\): no solution. If \(b=-2\): the third equation is minus the sum of the first two, so it adds nothing; the first two are independent (rank 2), leaving one free variable: infinitely many solutions.<br />
+Step 6: Summary: infinitely many solutions exactly when \((a,b)=(1,1)\) or \((a,b)=(-2,-2)\). (Computer check of ranks: at \((1,1)\) rank 1 = rank of augmented; at \((-2,-2)\) rank 2 = 2; at \((-2,0)\) rank 2 &lt; 3.)</p>
+<p><strong>Answer:</strong> (D).</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(A) fails at \(a=-2\), where \(\det M=0\).<br />
+(B) misses the second case \((a,b)=(-2,-2)\); only finding the double root \(a=1\) is the usual slip.<br />
+(C) is wrong both ways: \(a=-2\) with \(b=-2\) gives infinitely many solutions, and \(a=1\) with \(b\neq1\) also gives no solution.</p>
+<p><strong>Revise:</strong> Linear Algebra Ch 2 — Systems of linear equations (consistency, rank); Ch 3 — Determinants.</p>
+<h3 id="q39-largest-cylinder-inside-a-sphere-2-marks-mcq">Q.39 — Largest cylinder inside a sphere (2 marks, MCQ)</h3>
+<p><strong>Question (brief):</strong> Cylinder inscribed in a sphere of radius \(R=3\sqrt3\). Maximum volume?</p>
+<p><strong>Key idea:</strong> Write the volume as a function of one variable using the geometric constraint, then use the first- and second-derivative tests.</p>
+<p><strong>Solution:</strong><br />
+Step 1: Let the cylinder have radius \(r\) and height \(h\), with its axis through the sphere's centre. Each rim circle is at distance \(h/2\) from the centre along the axis, and its points are at distance \(r\) from the axis. Because the rim touches the sphere, Pythagoras gives \(r^2+\left(\frac h2\right)^2=R^2=27\).<br />
+Step 2: So \(r^2=27-\frac{h^2}4\), and the volume is \(V(h)=\pi r^2h=\pi\left(27h-\frac{h^3}4\right)\) for \(0&lt;h&lt;2R\).<br />
+Step 3: \(V'(h)=\pi\left(27-\frac{3h^2}4\right)\). Setting \(V'=0\): \(\frac{3h^2}4=27\), so \(h^2=36\) and \(h=6\) (height is positive).<br />
+Step 4: \(V''(h)=-\frac{3\pi h}{2}&lt;0\) at \(h=6\), so this is a maximum. At the ends \(h\to0\) or \(h\to2R\), \(V\to0\), so it is the global maximum.<br />
+Step 5: \(r^2=27-\frac{36}4=27-9=18\), and \(V=\pi\times18\times6=108\pi\).<br />
+Step 6: Sanity check with the known result: the largest inscribed cylinder has volume \(\frac{1}{\sqrt3}\) of the sphere's volume. Sphere volume \(=\frac43\pi R^3=\frac43\pi\cdot81\sqrt3=108\sqrt3\,\pi\), and \(108\sqrt3\,\pi/\sqrt3=108\pi\). Correct.</p>
+<p><strong>Answer:</strong> (A) \(108\pi\).</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(B) \(54\pi\) comes from letting \(h\) be the <em>half</em>-height in the constraint (\(r^2+h^2=27\)) but forgetting to use \(2h\) as the height in the volume.<br />
+(C) \(108\sqrt3\,\pi\) is the volume of the sphere itself.<br />
+(D) \(32\sqrt3\,\pi\) is the volume of the largest cone that fits in this sphere, a different standard problem.</p>
+<p><strong>Revise:</strong> Calculus Ch 5 — Maxima and minima (optimization word problems).</p>
+<h3 id="q40-dijkstra-with-a-negative-edge-2-marks-mcq">Q.40 — Dijkstra with a negative edge (2 marks, MCQ)</h3>
+<p><strong>Question (brief):</strong> The given Dijkstra code never updates a vertex after it is removed from the queue. Edges: S→A 1, S→B 4, B→A −4, A→C 2, C→D 2, B→D 5. Which returned distances are wrong?</p>
+<p><strong>Key idea:</strong> Dijkstra's proof needs non-negative weights: it assumes that a vertex removed with the smallest tentative distance can never be improved later. A negative edge breaks this, and a wrong value then spreads to every vertex finalized through it.</p>
+<p><strong>Solution:</strong><br />
+Step 1: Trace the code.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Removed (d)</th>
+<th>Relaxations</th>
+<th>dist after the step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>S (0)</td>
+<td>A = 1, B = 4</td>
+<td>S 0, A 1, B 4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A (1)</td>
+<td>C = 1 + 2 = 3</td>
+<td>C 3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>C (3)</td>
+<td>D = 3 + 2 = 5</td>
+<td>D 5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>B (4)</td>
+<td>B→A skipped (A is done); B→D: 4 + 5 = 9, not &lt; 5</td>
+<td>no change</td>
+</tr>
+<tr>
+<td>5</td>
+<td>D (5)</td>
+<td>none</td>
+<td>final</td>
+</tr>
+</tbody>
+</table>
+<p>Step 2: Returned: S 0, A 1, B 4, C 3, D 5.<br />
+Step 3: True distances. The graph has no cycle, so process vertices in the order S, B, A, C, D (every edge goes forward in this order): S = 0; B = 4; A = min(0 + 1, 4 − 4) = 0; C = A + 2 = 2; D = min(C + 2, B + 5) = min(4, 9) = 4.<br />
+Step 4: Compare: A (1 vs 0), C (3 vs 2) and D (5 vs 4) are wrong; S and B are right.</p>
+<p><strong>Answer:</strong> (A) A, C and D.</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(B) Only A — misses that C and D were finalized using A's wrong value; the error propagates.<br />
+(C) Only A and C — stops one step early; D = C + 2 is also wrong.<br />
+(D) "No negative cycle" is the condition for Bellman–Ford, not for Dijkstra. Dijkstra needs every edge weight to be non-negative.</p>
+<p><strong>Revise:</strong> DSA Ch 9 — Graphs (Dijkstra and why it needs non-negative weights, Bellman–Ford).</p>
+<h3 id="q41-class-attributes-vs-instance-attributes-2-marks-mcq">Q.41 — Class attributes vs instance attributes (2 marks, MCQ)</h3>
+<p><strong>Question (brief):</strong> Class attributes <code>count = 0</code> and <code>items = []</code>; the constructor does <code>self.count += 1</code> and <code>self.items.append(v)</code>; then <code>b.items = [9]</code>.</p>
+<p><strong>Key idea:</strong> Reading <code>self.name</code> looks first in the object, then in the class. <em>Assigning</em> <code>self.name = ...</code> always creates or changes an attribute on the object only. Mutating a list found through <code>self</code> changes the shared class list.</p>
+<p><strong>Solution:</strong><br />
+Step 1: <code>self.count += 1</code> means <code>self.count = self.count + 1</code>. The right side reads <code>self.count</code>; the object has none, so Python reads the class attribute 0. The assignment then creates an <em>instance</em> attribute <code>count = 1</code> on that object. <code>Counter.count</code> stays 0 forever.<br />
+Step 2: <code>self.items.append(v)</code> only reads <code>self.items</code> (no assignment). If the object has no own <code>items</code>, this finds the class list, and <code>append</code> changes that shared list in place.<br />
+Step 3: <code>a = Counter(1)</code>: class list becomes [1].<br />
+Step 4: <code>b = Counter(2)</code>: class list becomes [1, 2].<br />
+Step 5: <code>b.items = [9]</code>: this is an assignment, so <code>b</code> gets its own attribute <code>items = [9]</code>. The class list is unchanged.<br />
+Step 6: <code>c = Counter(3)</code>: <code>c</code> has no own <code>items</code>, so the class list becomes [1, 2, 3].<br />
+Step 7: Print: <code>Counter.count</code> = 0; <code>len(Counter.items)</code> = 3; <code>a.items</code> is the class list, length 3; <code>b.items</code> = [9]. Output: <code>0 3 3 [9]</code> (confirmed by running the code).</p>
+<p><strong>Answer:</strong> (B).</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(A) 3 3 3 [9] thinks <code>self.count += 1</code> changes the class attribute.<br />
+(C) 0 2 2 [9, 3] thinks <code>b.items = [9]</code> replaced the shared class list, so that <code>c</code> appended to it.<br />
+(D) makes both mistakes.</p>
+<p><strong>Revise:</strong> DSA Ch 1 — Python core (classes, attribute lookup, mutability).</p>
+<h3 id="q42-size-of-an-outer-join-2-marks-mcq">Q.42 — Size of an outer join (2 marks, MCQ)</h3>
+<p><strong>Question (brief):</strong> |R| = 10, |S| = 6, B is the key of S, R.B is a NOT NULL foreign key to S.B. Range of |S left-outer-join R|?</p>
+<p><strong>Key idea:</strong> A left outer join returns every matching pair, plus one extra (NULL-padded) row for each left tuple that has no match.</p>
+<p><strong>Solution:</strong><br />
+Step 1: Each R tuple has a non-NULL B value that exists in S (foreign key), and B is a key of S, so each R tuple matches exactly one S tuple. So there are exactly 10 matching pairs.<br />
+Step 2: Let \(k\) be the number of distinct B values used in R. These are the S tuples that have at least one match. Since R has 10 tuples and S has 6, \(k\) can be anything from 1 to 6.<br />
+Step 3: The other \(6-k\) S tuples have no match, and each adds one NULL-padded row.<br />
+Step 4: Result size \(=10+(6-k)=16-k\).<br />
+Step 5: Minimum when \(k=6\) (R uses all six B values): \(16-6=10\). Maximum when \(k=1\) (all R tuples point to the same S tuple): \(16-1=15\).</p>
+<p><strong>Answer:</strong> (D) 10 and 15.</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(A) and (B) allow 16, which would need \(k=0\); but R is non-empty and every R tuple matches, so \(k\ge1\).<br />
+(A) and (C) allow 6, which would need fewer than 10 matching pairs; the foreign key forces all 10 R tuples to match.<br />
+(C) 60 is \(|R\times S|\), the Cartesian product, not a join on a key.</p>
+<p><strong>Revise:</strong> DBMS Ch 3 — Relational algebra (joins, outer joins); Ch 2 — Keys and foreign keys.</p>
+<h3 id="q43-best-gini-threshold-2-marks-mcq">Q.43 — Best Gini threshold (2 marks, MCQ)</h3>
+<p><strong>Question (brief):</strong> Eight points \(x=1,\dots,8\) with labels Y, Y, N, Y, Y, N, N, N. Choose the midpoint threshold with the smallest weighted Gini.</p>
+<p><strong>Key idea:</strong> Gini of a node with class fractions \(p\) and \(1-p\) is \(1-p^2-(1-p)^2=2p(1-p)\). The weighted Gini of a split is \(\frac{n_L}{n}G_L+\frac{n_R}{n}G_R\).</p>
+<p><strong>Solution:</strong><br />
+Step 1: Candidate thresholds are 1.5, 2.5, ..., 7.5.<br />
+Step 2: \(t=5.5\): left \(x=1..5\) has Y, Y, N, Y, Y (4 Y, 1 N): \(G_L=1-\left(\frac45\right)^2-\left(\frac15\right)^2=1-\frac{16}{25}-\frac1{25}=\frac8{25}=0.32\). Right \(x=6,7,8\) is N, N, N: \(G_R=0\). Weighted \(=\frac58\times0.32+\frac38\times0=0.20\).<br />
+Step 3: \(t=2.5\): left {Y, Y}: 0. Right has 2 Y, 4 N: \(G_R=1-\frac19-\frac49=\frac49\). Weighted \(=\frac68\times\frac49=\frac13\approx0.333\).<br />
+Step 4: \(t=4.5\): left {Y, Y, N, Y}: \(1-\frac9{16}-\frac1{16}=\frac6{16}=0.375\). Right {Y, N, N, N}: also 0.375. Weighted \(=0.375\).<br />
+Step 5: All thresholds (computed the same way and checked by computer):</p>
+<table>
+<thead>
+<tr>
+<th>\(t\)</th>
+<th>1.5</th>
+<th>2.5</th>
+<th>3.5</th>
+<th>4.5</th>
+<th>5.5</th>
+<th>6.5</th>
+<th>7.5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weighted Gini</td>
+<td>0.429</td>
+<td>0.333</td>
+<td>0.467</td>
+<td>0.375</td>
+<td>0.200</td>
+<td>0.333</td>
+<td>0.429</td>
+</tr>
+</tbody>
+</table>
+<p>Step 6: The smallest is 0.20 at \(t=5.5\). (The parent has 4 Y and 4 N, Gini 0.5, so this split reduces impurity by 0.30.)</p>
+<p><strong>Answer:</strong> (A) 5.5 and 0.20.</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(B) 2.5 makes a perfectly pure left child, but the large right child stays very mixed; purity of one child is not the criterion.<br />
+(C) 4.5 splits the data into two equal halves; balance is not the criterion either.<br />
+(D) 0.32 is the Gini of the left child alone; you must weight by child sizes and include the right child.</p>
+<p><strong>Revise:</strong> ML Ch 9 — Decision trees (Gini, numeric splits).</p>
+<h3 id="q44-one-sgd-step-of-logistic-regression-2-marks-mcq">Q.44 — One SGD step of logistic regression (2 marks, MCQ)</h3>
+<p><strong>Question (brief):</strong> Start \(w=(0,0)\), \(b=0\), learning rate 0.5, example \(x=(1,2)\), \(y=1\), cross-entropy loss. Find the new \(w\), \(b\) and the new predicted probability.</p>
+<p><strong>Key idea:</strong> For logistic regression with cross-entropy loss, the derivative of the loss with respect to \(z=w^Tx+b\) is simply \(p-y\). So \(\nabla_wL=(p-y)x\) and \(\partial L/\partial b=p-y\).</p>
+<p><strong>Solution:</strong><br />
+Step 1: Derive the key fact. \(L=-[y\ln p+(1-y)\ln(1-p)]\), so \(\frac{\partial L}{\partial p}=-\frac yp+\frac{1-y}{1-p}\). The sigmoid satisfies \(\frac{dp}{dz}=p(1-p)\). Chain rule: \(\frac{\partial L}{\partial z}=\left(-\frac yp+\frac{1-y}{1-p}\right)p(1-p)=-y(1-p)+(1-y)p=p-y\).<br />
+Step 2: At the start, \(z=0\cdot1+0\cdot2+0=0\), so \(p=\sigma(0)=0.5\) and \(p-y=0.5-1=-0.5\).<br />
+Step 3: Gradients: \(\nabla_wL=(p-y)x=-0.5\,(1,2)=(-0.5,-1)\) and \(\frac{\partial L}{\partial b}=-0.5\).<br />
+Step 4: SGD update (move against the gradient): \(w\leftarrow w-0.5\,\nabla_wL=(0,0)-0.5(-0.5,-1)=(0.25,0.5)\), and \(b\leftarrow0-0.5(-0.5)=0.25\).<br />
+Step 5: New \(z=0.25\cdot1+0.5\cdot2+0.25=1.5\). New \(p=\frac{1}{1+e^{-1.5}}=\frac{1}{1+0.2231}=0.8176\).<br />
+Step 6: Sanity check: the true label is 1, and the probability rose from 0.5 to 0.82. A correct step must move the prediction toward the label.</p>
+<p><strong>Answer:</strong> (C).</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(A) moves <em>with</em> the gradient (gradient ascent on the loss), so the probability falls to \(\sigma(-1.5)\approx0.18\).<br />
+(B) forgets the learning rate (uses step size 1), giving \(z=3\) and \(\sigma(3)\approx0.95\).<br />
+(D) forgets to update the bias, giving \(z=1.25\) and \(\sigma(1.25)\approx0.78\).</p>
+<p><strong>Revise:</strong> ML Ch 4 — Logistic regression (cross-entropy gradient).</p>
+<h3 id="q45-alphabeta-windows-2-marks-mcq">Q.45 — Alpha–beta windows (2 marks, MCQ)</h3>
+<p><strong>Question (brief):</strong> MAX root R; MIN nodes B, C, D; MAX nodes E–J; leaves 3, 8 | 5, 2 | 6, 1 | 9, 4 | 2, 7 | 10, 3. What \((\alpha,\beta)\) does J receive, and how many leaves are never evaluated?</p>
+<p><strong>Key idea:</strong> \(\alpha\) is the best value MAX can already guarantee on the path; \(\beta\) is the best value MIN can already guarantee. A MAX node stops as soon as its value reaches \(\beta\); a MIN node stops as soon as its value falls to \(\alpha\). Children inherit the parent's current window.</p>
+<p><strong>Solution:</strong><br />
+Step 1: R starts with \((\alpha,\beta)=(-\infty,+\infty)\) and passes it to B.<br />
+Step 2: B passes \((-\infty,+\infty)\) to E. E sees 3 then 8: value 8. Back at B: value 8, so B's \(\beta=8\).<br />
+Step 3: B passes \((-\infty,8)\) to F. F sees 5: \(5&lt;8\), no cut, \(\alpha=5\). F sees 2: value stays 5. F returns 5. B's value \(=\min(8,5)=5\). B returns 5.<br />
+Step 4: At R: value 5, so \(\alpha=5\).<br />
+Step 5: R passes \((5,+\infty)\) to C; C passes it to G. G sees 6 (\(\alpha\) becomes 6) and 1: value 6. At C: value 6; is \(6\le\alpha=5\)? No. So C's \(\beta=6\).<br />
+Step 6: C passes \((5,6)\) to H. H sees 9: \(9\ge\beta=6\), so H stops. <strong>Leaf 4 is pruned.</strong> C's value \(=\min(6,9)=6\). C returns 6.<br />
+Step 7: At R: value \(\max(5,6)=6\), so \(\alpha=6\).<br />
+Step 8: R passes \((6,+\infty)\) to D; D passes it to I. I sees 2 (value 2, \(\alpha\) stays 6) and 7 (value 7, \(\alpha=7\)). I returns 7. At D: value 7; is \(7\le\alpha=6\)? No. So D's \(\beta=7\).<br />
+Step 9: D passes \((6,7)\) to J. <strong>So J receives \((\alpha,\beta)=(6,7)\).</strong> J sees 10: \(10\ge7\), so J stops. <strong>Leaf 3 is pruned.</strong> D's value \(=\min(7,10)=7\).<br />
+Step 10: Root value \(=\max(6,7)=7\). This agrees with plain minimax: B = min(8, 5) = 5, C = min(6, 9) = 6, D = min(7, 10) = 7, root = 7.<br />
+Step 11: Leaves never evaluated: 4 (under H) and 3 (under J): 2 leaves. (An instrumented run of alpha–beta gave the same windows and pruned leaves.)</p>
+<p><strong>Answer:</strong> (B) \((6,7)\), 2 leaves.</p>
+<p><strong>Why the other options are wrong:</strong><br />
+(A) also prunes leaf 2 under F; but F's window is \((-\infty,8)\) and its first leaf 5 is below 8, so F must look at leaf 2.<br />
+(C) \((5,7)\) uses R's old \(\alpha\); R raised \(\alpha\) to 6 after C returned.<br />
+(D) \((6,+\infty)\) forgets that D lowered \(\beta\) to 7 after I returned; with that window, J could not prune at all.</p>
+<p><strong>Revise:</strong> AI Ch 3 — Adversarial search (minimax, alpha–beta pruning).</p>
+<h3 id="q46-d-separation-2-marks-mcq">Q.46 — d-separation (2 marks, MCQ)</h3>
+<p><strong>Question (brief):</strong> Edges A→C, B→C, C→D, B→E, E→F, D→F. Which observed set does NOT d-separate A from F?</p>
+<p><strong>Key idea:</strong> List every path between A and F. A path is blocked if it has an observed chain or fork node, or a collider that is NOT observed and has no observed descendant. A and F are d-separated by Z if every path is blocked.</p>
+<p><strong>Solution:</strong><br />
+Step 1: Paths from A to F (ignoring arrow directions):<br />
+Path 1: A → C → D → F.<br />
+Path 2: A → C ← B → E → F.<br />
+Step 2: Roles. On Path 1, C and D are chain nodes. On Path 2, C is a collider (both arrows point into C), B is a fork, E is a chain node. The descendants of C are D and F.<br />
+Step 3: (A) Z = {C, E}. Path 1: C is an observed chain node → blocked. Path 2: C is an observed collider → open at C; B unobserved → open; E observed chain → blocked. Both paths blocked: d-separated.<br />
+Step 4: (B) Z = {B, D}. Path 1: D observed → blocked. Path 2: collider C has the observed descendant D → open at C; but B is an observed fork → blocked. d-separated.<br />
+Step 5: (C) Z = {B, C}. Path 1: blocked at C. Path 2: blocked at B. d-separated.<br />
+Step 6: (D) Z = {D}. Path 1: blocked at D. Path 2: collider C has the observed descendant D → open; B and E are unobserved → open. Path 2 is active, so A and F are NOT d-separated.<br />
+Step 7: Intuition for (D): observing D tells us something about C; then A and B compete to explain C ("explaining away"), which makes A informative about B, and B influences F through E. (A computer check with the moralised ancestral graph method gave the same four results.)</p>
+<p><strong>Answer:</strong> (D) {D}.</p>
+<p><strong>Why the other options are wrong:</strong> (A), (B) and (C) all block both paths. The trap is to think that blocking Path 1 at D is enough, forgetting that observing a <em>descendant</em> of a collider opens the collider.</p>
+<p><strong>Revise:</strong> AI Ch 6 — Bayesian networks (d-separation, explaining away).</p>
+<h3 id="q47-confidence-interval-and-test-duality-2-marks-msq">Q.47 — Confidence interval and test duality (2 marks, MSQ)</h3>
+<p><strong>Question (brief):</strong> \(n=25\), \(\sigma=10\), 95% CI \([46.08,53.92]\). Which statements are correct?</p>
+<p><strong>Key idea:</strong> The z-interval is \(\bar x\pm z\,\sigma/\sqrt n\). A two-sided level-\(\alpha\) z-test rejects \(H_0:\mu=\mu_0\) exactly when \(\mu_0\) lies outside the \((1-\alpha)\) confidence interval.</p>
+<p><strong>Solution:</strong><br />
+Step 1: (A) The interval is symmetric about \(\bar x\), so \(\bar x=\frac{46.08+53.92}{2}=50\). Check: the half-width is \(53.92-50=3.92=1.96\times\frac{10}{\sqrt{25}}=1.96\times2\). True.<br />
+Step 2: (B) \(z=\frac{\bar x-45}{\sigma/\sqrt n}=\frac{50-45}{2}=2.5\). Since \(|2.5|&gt;1.96\), reject \(H_0\). Equivalently, 45 is outside \([46.08,53.92]\). True.<br />
+Step 3: (C) A 99% interval uses \(z_{0.005}=2.576&gt;1.96\), so its half-width is \(2.576\times2=5.15&gt;3.92\). It is wider, not narrower. False.<br />
+Step 4: (D) With \(n=100\): half-width \(=1.96\times\frac{10}{\sqrt{100}}=1.96\), so the width is \(2\times1.96=3.92\). (Four times the sample size halves the width, from 7.84 to 3.92.) True.</p>
+<p><strong>Answer:</strong> A, B, D.</p>
+<p><strong>Why the other options are wrong:</strong> (C) reverses the trade-off: more confidence needs a wider interval. Another trap is in (D): reading 3.92 as the half-width of the new interval; the new <em>half</em>-width is 1.96 and the <em>width</em> is 3.92.</p>
+<p><strong>Revise:</strong> Probability Ch 11 — Estimation and testing (z-intervals, z-test, CI–test duality).</p>
+<h3 id="q48-two-independent-exponentials-2-marks-msq">Q.48 — Two independent exponentials (2 marks, MSQ)</h3>
+<p><strong>Question (brief):</strong> \(X\sim\text{Exp}\) with mean 1 (rate 1), \(Y\sim\text{Exp}\) with mean 1/2 (rate 2), independent. Which statements are correct?</p>
+<p><strong>Key idea:</strong> For an exponential with rate \(\lambda\), \(P(X&gt;t)=e^{-\lambda t}\), the mean is \(1/\lambda\), and it is memoryless. Also \(\min+\max=X+Y\).</p>
+<p><strong>Solution:</strong><br />
+Step 1: (A) \(P(X&lt;Y)=\int_0^\infty f_X(x)\,P(Y&gt;x)\,dx=\int_0^\infty e^{-x}e^{-2x}\,dx=\int_0^\infty e^{-3x}\,dx=\frac13\). The statement says \(\frac23\). False.<br />
+Step 2: (B) \(P(\min(X,Y)&gt;t)=P(X&gt;t\text{ and }Y&gt;t)=P(X&gt;t)P(Y&gt;t)=e^{-t}e^{-2t}=e^{-3t}\) (independence). This is the tail of an exponential with rate 3, mean \(\frac13\). True.<br />
+Step 3: (C) For any two numbers, \(\min+\max\) equals their sum. So \(\E[\max]=\E X+\E Y-\E[\min]=1+\frac12-\frac13=\frac76\). True.<br />
+Step 4: (D) Memoryless property: given \(X&gt;1\), the extra amount \(X-1\) is again exponential with mean 1. So \(\E[X\mid X&gt;1]=1+1=2\). Direct check: \(\frac{\int_1^\infty xe^{-x}dx}{\int_1^\infty e^{-x}dx}=\frac{2e^{-1}}{e^{-1}}=2\). True.<br />
+Step 5: A simulation with one million pairs gave \(\E[\min]\approx0.333\) and \(\E[\max]\approx1.166\).</p>
+<p><strong>Answer:</strong> B, C, D.</p>
+<p><strong>Why the other options are wrong:</strong> (A) gives the probability of the <em>other</em> event: \(P(Y&lt;X)=\frac{2}{1+2}=\frac23\). The variable with the larger rate (smaller mean), here \(Y\), tends to finish first.</p>
+<p><strong>Revise:</strong> Probability Ch 6 — Continuous distributions (exponential, memorylessness); Ch 7 — functions of two random variables.</p>
+<h3 id="q49-positive-definiteness-2-marks-msq">Q.49 — Positive definiteness (2 marks, MSQ)</h3>
+<p><strong>Question (brief):</strong> For which \(a\) is \(M=\begin{bmatrix}2&amp;a&amp;0\\a&amp;2&amp;a\\0&amp;a&amp;2\end{bmatrix}\) positive definite?</p>
+<p><strong>Key idea:</strong> Sylvester's criterion: a symmetric matrix is positive definite exactly when all its leading principal minors are positive.</p>
+<p><strong>Solution:</strong><br />
+Step 1: First minor: \(D_1=2&gt;0\) always.<br />
+Step 2: Second minor: \(D_2=\det\begin{bmatrix}2&amp;a\\a&amp;2\end{bmatrix}=4-a^2&gt;0\), so \(|a|&lt;2\).<br />
+Step 3: Third minor: expand along the first row:</p>
+<p><span class="math display">\[D_3=2\,(2\cdot2-a\cdot a)-a\,(a\cdot2-a\cdot0)+0=8-2a^2-2a^2=8-4a^2.\]</span></p>
+<p>\(D_3&gt;0\) means \(a^2&lt;2\), that is, \(|a|&lt;\sqrt2\approx1.414\).<br />
+Step 4: Both conditions together: \(|a|&lt;\sqrt2\).<br />
+Step 5: Check the options: \(a=0\) yes; \(a=1.5\): \(a^2=2.25&gt;2\), no; \(a=-1.4\): \(a^2=1.96&lt;2\), yes; \(a=1\) yes.<br />
+Step 6: Cross-check with eigenvalues: they are \(2\) and \(2\pm a\sqrt2\), all positive exactly when \(|a|\sqrt2&lt;2\). For \(a=1.5\), \(2-1.5\sqrt2\approx-0.12&lt;0\).</p>
+<p><strong>Answer:</strong> A, C, D.</p>
+<p><strong>Why the other options are wrong:</strong> (B) \(a=1.5\) passes the \(2\times2\) test (\(4-2.25&gt;0\)) but fails the \(3\times3\) test. Checking only the first two minors, or only the diagonal entries, is the trap.</p>
+<p><strong>Revise:</strong> Linear Algebra Ch 8 — Quadratic forms and definiteness (Sylvester's criterion).</p>
+<h3 id="q50-a-mathtoken00957x-matrix-of-rank-3-2-marks-msq">Q.50 — A \(3\times5\) matrix of rank 3 (2 marks, MSQ)</h3>
+<p><strong>Question (brief):</strong> \(A\) is \(3\times5\) with rank 3. Which statements hold?</p>
+<p><strong>Key idea:</strong> Rank = dimension of the column space = dimension of the row space. Rank–nullity: rank + nullity = number of columns. Also \(\rank(AA^T)=\rank(A^TA)=\rank(A)\).</p>
+<p><strong>Solution:</strong><br />
+Step 1: (A) The column space of \(A\) is a subspace of \(\mathbb{R}^3\) with dimension 3, so it is all of \(\mathbb{R}^3\). Every \(b\) is a combination of the columns, so \(Ax=b\) always has a solution. True.<br />
+Step 2: (B) Rank–nullity: \(\dim N(A)=5-3=2\). True.<br />
+Step 3: Fact: \(N(A^TA)=N(A)\). Proof: if \(Ax=0\) then \(A^TAx=0\). Conversely, if \(A^TAx=0\) then \(x^TA^TAx=\lVert Ax\rVert^2=0\), so \(Ax=0\). The same argument with \(A^T\) in place of \(A\) gives \(N(AA^T)=N(A^T)\).<br />
+Step 4: (C) \(A^T\) is \(5\times3\) with rank 3, so \(N(A^T)=\{0\}\) (rank–nullity: \(3-3=0\)). So \(N(AA^T)=\{0\}\), and the square matrix \(AA^T\) (\(3\times3\)) is invertible. True.<br />
+Step 5: (D) \(N(A^TA)=N(A)\) has dimension 2, so the \(5\times5\) matrix \(A^TA\) is singular (its rank is 3). False.</p>
+<p><strong>Answer:</strong> A, B, C.</p>
+<p><strong>Why the other options are wrong:</strong> (D) is the usual mix-up: \(A^TA\) is invertible when the <em>columns</em> are independent (full column rank), which is impossible for 5 columns in \(\mathbb{R}^3\). Here the <em>rows</em> are independent, so \(AA^T\) is the invertible one.</p>
+<p><strong>Revise:</strong> Linear Algebra Ch 4 — Vector spaces (four fundamental subspaces, rank–nullity); Ch 6 — \(A^TA\).</p>
+<h3 id="q51-mathtoken00990x-2-marks-msq">Q.51 — \(x^2\sin(1/x)\) (2 marks, MSQ)</h3>
+<p><strong>Question (brief):</strong> \(f(x)=x^2\sin(1/x)\) for \(x\neq0\), \(f(0)=0\). Which statements hold?</p>
+<p><strong>Key idea:</strong> At \(x=0\), use the definitions (limits) and the squeeze theorem, not the derivative formula, because the formula is only valid for \(x\neq0\).</p>
+<p><strong>Solution:</strong><br />
+Step 1: (A) \(|f(x)|=x^2|\sin(1/x)|\le x^2\to0\). By the squeeze theorem, \(\lim_{x\to0}f(x)=0=f(0)\). Continuous. True.<br />
+Step 2: (B) By definition, \(f'(0)=\lim_{h\to0}\frac{f(h)-f(0)}{h}=\lim_{h\to0}\frac{h^2\sin(1/h)}{h}=\lim_{h\to0}h\sin(1/h)\). Since \(|h\sin(1/h)|\le|h|\to0\), the limit is 0. True.<br />
+Step 3: (D) For \(x\neq0\), \(f\) is a product and composition of differentiable functions, so \(f'(x)\) exists; at \(x=0\) it exists by Step 2. True.<br />
+Step 4: (C) For \(x\neq0\), product and chain rules give \(f'(x)=2x\sin(1/x)+x^2\cos(1/x)\cdot\left(-\frac1{x^2}\right)=2x\sin(1/x)-\cos(1/x)\).<br />
+Step 5: As \(x\to0\), the term \(2x\sin(1/x)\to0\), but \(\cos(1/x)\) keeps swinging between \(-1\) and \(1\). At \(x=\frac1{2k\pi}\), \(f'(x)=0-1=-1\); at \(x=\frac1{(2k+1)\pi}\), \(f'(x)=0+1=1\). Both sequences of points go to 0, so \(\lim_{x\to0}f'(x)\) does not exist. So \(f'\) is not continuous at 0. False.</p>
+<p><strong>Answer:</strong> A, B, D.</p>
+<p><strong>Why the other options are wrong:</strong> (C) assumes "differentiable everywhere ⇒ the derivative is continuous". This example shows a derivative can exist everywhere and still be discontinuous. The opposite trap is rejecting (B) because the formula in Step 4 has no limit at 0; the definition must be used at 0.</p>
+<p><strong>Revise:</strong> Calculus Ch 3 — Differentiability (derivative from first principles); Ch 2 — Continuity.</p>
+<h3 id="q52-binary-search-for-the-first-occurrence-2-marks-msq">Q.52 — Binary search for the first occurrence (2 marks, MSQ)</h3>
+<p><strong>Question (brief):</strong> <code>lo, hi = 0, len(A)-1</code>; while <code>lo &lt; hi</code>: <code>mid = (lo+hi)//2</code>; if <code>A[mid] &lt; x</code>: <code>lo = mid+1</code> else <code>hi = mid</code>. Then check <code>A[lo] == x</code>.</p>
+<p><strong>Key idea:</strong> Prove correctness with an invariant ("if \(x\) is in \(A\), its first index is in \([lo,hi]\)") and termination with a measure that strictly decreases (\(hi-lo\)).</p>
+<p><strong>Solution:</strong><br />
+Step 1: (B) Invariant. At the start it holds because \([lo,hi]\) is the whole list. If <code>A[mid] &lt; x</code>, then (sorted list) every index \(\le mid\) holds a value \(&lt;x\), so the first occurrence is \(&gt;mid\); setting <code>lo = mid + 1</code> keeps it. Otherwise <code>A[mid] &gt;= x</code>, so the first occurrence (if any) is \(\le mid\); setting <code>hi = mid</code> keeps it. When the loop stops, \(lo=hi\) (see Step 2), so \(lo\) is the only candidate, and the final check returns it if it holds \(x\). So the first occurrence is returned. True.<br />
+Step 2: (C) Termination. While \(lo&lt;hi\), \(mid=\lfloor(lo+hi)/2\rfloor\) satisfies \(lo\le mid&lt;hi\). So <code>lo = mid + 1</code> makes \(lo\) larger, and <code>hi = mid</code> makes \(hi\) smaller. Either way \(hi-lo\) drops by at least 1, so the loop ends. (For an empty list, \(hi=-1\), the loop does not run, and <code>if A</code> is false, so it returns \(-1\).) True.<br />
+Step 3: (A) With <code>hi = mid - 1</code>, the answer can be skipped. Take <code>A = [0, 1, 1]</code>, <code>x = 1</code>: \(lo=0,hi=2,mid=1\); <code>A[1] = 1</code> is not \(&lt;1\), so <code>hi = 0</code>. The loop stops with \(lo=0\), and <code>A[0] = 0</code> is not 1, so it returns \(-1\) although 1 is present. False.<br />
+Step 4: (D) With <code>lo = mid</code>, take <code>A = [0, 0]</code>, <code>x = 1</code>: \(lo=0,hi=1,mid=0\), <code>A[0] &lt; 1</code>, so <code>lo = 0</code> again. Nothing changes, and the loop runs forever. True.<br />
+Step 5: A brute-force test over all sorted lists of length 0 to 6 with values 0–3 confirmed (B) and (C), and found these counterexamples for (A) and (D).</p>
+<p><strong>Answer:</strong> B, C, D.</p>
+<p><strong>Why the other options are wrong:</strong> (A) looks like the familiar "<code>hi = mid - 1</code>" of the <em>three-way</em> binary search, but here the else branch includes <code>A[mid] == x</code>, so <code>mid</code> may be the answer and must not be thrown away.</p>
+<p><strong>Revise:</strong> DSA Ch 7 — Searching (binary search invariants, off-by-one errors).</p>
+<h3 id="q53-minimal-cover-normal-forms-decompositions-2-marks-msq">Q.53 — Minimal cover, normal forms, decompositions (2 marks, MSQ)</h3>
+<p><strong>Question (brief):</strong> R(A, B, C, D, E), \(F=\{A\to BC,\ B\to C,\ AB\to D,\ D\to E\}\). Check four statements.</p>
+<p><strong>Key idea:</strong> Use attribute closures. A binary decomposition is lossless exactly when the common attributes determine all of one side. A decomposition preserves dependencies if every FD of a cover lies inside one relation (a sufficient check) or is implied by the projected FDs.</p>
+<p><strong>Solution:</strong><br />
+Step 1: Closure of A: start {A}; \(A\to BC\) adds B, C; \(AB\to D\) adds D; \(D\to E\) adds E. So \(A^+=\{A,B,C,D,E\}\).<br />
+Step 2: (B) Minimal cover. Split right sides: \(A\to B\), \(A\to C\), \(B\to C\), \(AB\to D\), \(D\to E\). In \(AB\to D\), B is extraneous because \(A^+\) already contains D; so it becomes \(A\to D\). Then \(A\to C\) is redundant, because \(A\to B\) and \(B\to C\) give it. No other FD can be removed (without \(A\to B\), \(A^+=\{A,D,E\}\); without \(B\to C\), \(B^+=\{B\}\); without \(A\to D\), \(A^+=\{A,B,C\}\); without \(D\to E\), \(D^+=\{D\}\)). So \(\{A\to B,\ B\to C,\ A\to D,\ D\to E\}\) is a minimal cover. True.<br />
+Step 3: (D) Keys. A appears on no right side, so every key contains A; and \(A^+\) is everything, so A is the only candidate key. Prime attributes: only A.<br />
+2NF: the key has a single attribute, so no non-prime attribute can depend on a <em>part</em> of the key. R is in 2NF.<br />
+3NF: the FD \(B\to C\) has B not a superkey and C not prime. This violates 3NF. So R is in 2NF but not 3NF. True.<br />
+Step 4: (C) R1(A, B, D), R2(B, C), R3(D, E). Lossless: R1 ∩ R2 = {B} and \(B\to C\), so B is a key of R2 and joining R1, R2 is lossless, giving (A, B, C, D). Then (A, B, C, D) ∩ R3 = {D} and \(D\to E\), so D is a key of R3, lossless again. Dependency preservation: \(A\to B\) and \(A\to D\) lie in R1, \(B\to C\) in R2, \(D\to E\) in R3. Every FD of the minimal cover is inside one relation, and the cover is equivalent to \(F\), so \(F\) is preserved. The decomposition is lossless AND dependency-preserving, so the statement "NOT dependency-preserving" is false.<br />
+Step 5: (A) R1(A, B) ∩ R2(C, D, E) is empty. The empty set determines nothing, so the join of the two projections is their Cartesian product and can create spurious tuples. Example: the legal instance {(a1, b1, c1, d1, e1), (a2, b2, c2, d2, e2)} projects and joins back to 4 tuples, including the false tuple (a1, b1, c2, d2, e2). Lossy. False.<br />
+Step 6: A computer check (closures, the chase test for losslessness, and the projection test for dependency preservation) agreed with every step.</p>
+<p><strong>Answer:</strong> B, D.</p>
+<p><strong>Why the other options are wrong:</strong> (A) splits the schema with no shared attribute, which is always lossy for non-trivial data. (C) is the trap of assuming a 3NF-style decomposition must lose some dependency; here none is lost because each FD of the minimal cover fits in one piece.</p>
+<p><strong>Revise:</strong> DBMS Ch 6 — Normalization (closure, minimal cover, 2NF/3NF, lossless join, dependency preservation).</p>
+<h3 id="q54-k-means-gets-stuck-in-a-local-optimum-2-marks-msq">Q.54 — k-means gets stuck in a local optimum (2 marks, MSQ)</h3>
+<p><strong>Question (brief):</strong> Data {1, 2, 3, 8, 9, 10, 25}, k = 2, initial centroids 1 and 2. Which statements hold?</p>
+<p><strong>Key idea:</strong> Lloyd's algorithm alternates "assign to nearest centroid" and "move centroid to mean". It always stops, but only at a local optimum that depends on the start.</p>
+<p><strong>Solution:</strong><br />
+Step 1: Round 1, centroids 1 and 2. A point goes to the nearer centroid: 1 → centroid 1; 2, 3, 8, 9, 10, 25 → centroid 2. New centroids: 1 and \(\frac{2+3+8+9+10+25}{6}=\frac{57}6=9.5\).<br />
+Step 2: Round 2, centroids 1 and 9.5. The dividing point is the midpoint \(\frac{1+9.5}2=5.25\): {1, 2, 3} and {8, 9, 10, 25}. New centroids: \(\frac{6}{3}=2\) and \(\frac{52}{4}=13\).<br />
+Step 3: Round 3, centroids 2 and 13. Midpoint 7.5: again {1, 2, 3} and {8, 9, 10, 25}. The assignment did not change, so the algorithm stops. (A) is true.<br />
+Step 4: (B) SSE. Cluster 1 (mean 2): \(1+0+1=2\). Cluster 2 (mean 13): \((8-13)^2+(9-13)^2+(10-13)^2+(25-13)^2=25+16+9+144=194\). Total \(=196\). True.<br />
+Step 5: (C) Compare with the split {1, 2, 3, 8, 9, 10} and {25}. The first cluster has mean \(\frac{33}6=5.5\), and squared deviations \(4.5^2+3.5^2+2.5^2+2.5^2+3.5^2+4.5^2=20.25+12.25+6.25+6.25+12.25+20.25=77.5\); the second has 0. Total \(77.5&lt;196\). So the final clustering is not the best possible. False.<br />
+Step 6: (D) Start at 1 and 25. Midpoint 13: {1, 2, 3, 8, 9, 10} and {25}. New centroids 5.5 and 25, midpoint 15.25: same clusters, so it stops there. True.<br />
+Step 7: A computer run of Lloyd's algorithm and a search over all 2-cluster splits confirmed 196, 77.5 (the true minimum) and both final clusterings.</p>
+<p><strong>Answer:</strong> A, B, D.</p>
+<p><strong>Why the other options are wrong:</strong> (C) is the belief that k-means finds the global minimum. It only finds a local minimum; the outlier 25 pulled the second centroid and locked in a poor split. This is why k-means is run from several starts (or with k-means++ seeding).</p>
+<p><strong>Revise:</strong> ML Ch 12 — Clustering (k-means objective, convergence, initialisation).</p>
+<h3 id="q55-unification-2-marks-msq">Q.55 — Unification (2 marks, MSQ)</h3>
+<p><strong>Question (brief):</strong> Which pairs of atoms unify (with the occurs check)?</p>
+<p><strong>Key idea:</strong> Unify argument by argument, left to right, applying each substitution found so far. A variable can be replaced by a term only if the variable does not occur inside that term (occurs check). Two different constants, or a constant and a function term, never unify.</p>
+<p><strong>Solution:</strong><br />
+Step 1: (A) \(Knows(John,x)\) vs \(Knows(y,Mother(y))\). First arguments: \(John\) vs \(y\), so \(y/John\). Second arguments: \(x\) vs \(Mother(y)\), which is now \(Mother(John)\), so \(x/Mother(John)\). Unifier \(\{y/John,\ x/Mother(John)\}\). Unifiable.<br />
+Step 2: (B) \(Knows(x,x)\) vs \(Knows(John,Mother(John))\). First arguments: \(x/John\). Second arguments: \(x\) is now \(John\), versus \(Mother(John)\). A constant cannot equal a function term. Not unifiable.<br />
+Step 3: (C) \(P(x,f(x))\) vs \(P(f(y),y)\). First arguments: \(x/f(y)\). Second arguments: \(f(x)\) becomes \(f(f(y))\), versus \(y\). We would need \(y/f(f(y))\), but \(y\) occurs inside \(f(f(y))\), so the occurs check fails. Not unifiable.<br />
+Step 4: (D) \(Q(g(x),y)\) vs \(Q(z,h(z))\). First arguments: \(z/g(x)\). Second arguments: \(y\) vs \(h(z)\), which is now \(h(g(x))\), so \(y/h(g(x))\). Unifier \(\{z/g(x),\ y/h(g(x))\}\). Unifiable.</p>
+<p><strong>Answer:</strong> A, D.</p>
+<p><strong>Why the other options are wrong:</strong> (B) looks fine if you unify each argument separately and forget that both occurrences of \(x\) must get the same value. (C) looks fine if you skip the occurs check; without it you would build an infinite term.</p>
+<p><strong>Revise:</strong> AI Ch 5 — Predicate logic (substitution, unification).</p>
+<h3 id="q56-paired-t-statistic-2-marks-nat">Q.56 — Paired t-statistic (2 marks, NAT)</h3>
+<p><strong>Question (brief):</strong> Before 70, 65, 80, 72, 68; after 72, 69, 79, 75, 70. Find the paired t-statistic for mean difference 0.</p>
+<p><strong>Key idea:</strong> A paired test works on the differences \(d_i\) only: \(t=\dfrac{\bar d}{s_d/\sqrt n}\), where \(s_d\) uses the divisor \(n-1\).</p>
+<p><strong>Solution:</strong><br />
+Step 1: Differences (After − Before): 2, 4, −1, 3, 2.<br />
+Step 2: Mean \(\bar d=\frac{2+4-1+3+2}5=\frac{10}5=2\).<br />
+Step 3: Deviations from 2: 0, 2, −3, 1, 0. Squares: 0, 4, 9, 1, 0. Sum = 14.<br />
+Step 4: Sample variance \(s_d^2=\frac{14}{5-1}=3.5\), so \(s_d=\sqrt{3.5}=1.8708\).<br />
+Step 5: Standard error \(=\frac{s_d}{\sqrt5}=\frac{1.8708}{2.2361}=0.8367\).<br />
+Step 6: \(t=\frac{2}{0.8367}=2.390\) (with \(n-1=4\) degrees of freedom).</p>
+<p><strong>Answer:</strong> 2.39 (accepted range 2.38 to 2.40).</p>
+<p><strong>Common mistakes:</strong> dividing by \(n=5\) in the variance (\(s^2=2.8\), giving \(t\approx2.67\)), or running a two-sample test on the two columns, which ignores that each trainee is measured twice and gives a much smaller statistic.</p>
+<p><strong>Revise:</strong> Probability Ch 11 — Estimation and testing (paired t-test); Ch 10 — Student t.</p>
+<h3 id="q57-expected-number-of-distinct-faces-2-marks-nat">Q.57 — Expected number of distinct faces (2 marks, NAT)</h3>
+<p><strong>Question (brief):</strong> Six rolls of a fair die. Expected number of distinct faces?</p>
+<p><strong>Key idea:</strong> Write the count as a sum of indicator variables and use linearity of expectation, which needs no independence.</p>
+<p><strong>Solution:</strong><br />
+Step 1: For each face \(k=1,\dots,6\), let \(I_k=1\) if face \(k\) appears at least once in the 6 rolls, else 0. Then the number of distinct faces is \(I_1+\dots+I_6\).<br />
+Step 2: \(\E[I_k]=P(\text{face }k\text{ appears})=1-P(\text{face }k\text{ never appears})=1-\left(\frac56\right)^6\), because the rolls are independent and each misses face \(k\) with probability \(\frac56\).<br />
+Step 3: \(\left(\frac56\right)^6=\frac{15625}{46656}=0.33490\).<br />
+Step 4: Linearity: \(\E[\text{distinct}]=6\left(1-0.33490\right)=6\times0.66510=3.9906\).<br />
+Step 5: Check by brute force: averaging the number of distinct faces over all \(6^6=46656\) outcomes gives 3.9906.</p>
+<p><strong>Answer:</strong> 3.99 (accepted range 3.98 to 4.00).</p>
+<p><strong>Common mistakes:</strong> answering 6 (as if all faces must appear), or trying to add up the probabilities of exactly 1, 2, ..., 6 distinct faces by hand (correct but slow and error-prone). The indicators are dependent, but linearity of expectation does not care.</p>
+<p><strong>Revise:</strong> Probability Ch 4 — Random variables (linearity of expectation, indicator trick).</p>
+<h3 id="q58-distance-from-a-vector-to-a-subspace-2-marks-nat">Q.58 — Distance from a vector to a subspace (2 marks, NAT)</h3>
+<p><strong>Question (brief):</strong> \(W=\operatorname{span}\{(1,1,1,1),(1,2,1,2)\}\), \(b=(1,2,3,4)\). Find the squared distance from \(b\) to \(W\).</p>
+<p><strong>Key idea:</strong> The closest point of \(W\) is the orthogonal projection of \(b\). Projecting onto each spanning vector separately and adding works only for an orthogonal basis, so first make the basis orthogonal (Gram–Schmidt).</p>
+<p><strong>Solution:</strong><br />
+Step 1: \(w_1=(1,1,1,1)\). Remove from \((1,2,1,2)\) its component along \(w_1\): \(\frac{(1,2,1,2)\cdot w_1}{w_1\cdot w_1}=\frac64=1.5\), so \(w_2'=(1,2,1,2)-1.5(1,1,1,1)=(-0.5,0.5,-0.5,0.5)\). Scale it to \(q_2=(-1,1,-1,1)\) (scaling does not change the span).<br />
+Step 2: Check orthogonality: \(w_1\cdot q_2=-1+1-1+1=0\).<br />
+Step 3: Projection coefficients: \(\frac{b\cdot w_1}{w_1\cdot w_1}=\frac{1+2+3+4}{4}=2.5\) and \(\frac{b\cdot q_2}{q_2\cdot q_2}=\frac{-1+2-3+4}{4}=0.5\).<br />
+Step 4: Projection \(p=2.5(1,1,1,1)+0.5(-1,1,-1,1)=(2,3,2,3)\).<br />
+Step 5: Residual \(e=b-p=(-1,-1,1,1)\). Check that it is orthogonal to both original vectors: \(e\cdot(1,1,1,1)=0\) and \(e\cdot(1,2,1,2)=-1-2+1+2=0\).<br />
+Step 6: \(\lVert e\rVert^2=1+1+1+1=4\).</p>
+<p><strong>Answer:</strong> 4.</p>
+<p><strong>Common mistakes:</strong> projecting \(b\) onto \((1,1,1,1)\) and onto \((1,2,1,2)\) separately and adding the two projections. The two vectors are not orthogonal, so that "projection" double-counts and is not even in the right place.</p>
+<p><strong>Revise:</strong> Linear Algebra Ch 6 — Orthogonality and projections (Gram–Schmidt, least squares).</p>
+<h3 id="q59-linked-list-swapping-pairs-2-marks-nat">Q.59 — Linked list: swapping pairs (2 marks, NAT)</h3>
+<p><strong>Question (brief):</strong> <code>mystery</code> rewires a list 1→2→...→7; then the program prints \(\sum(\text{position}\times\text{value})\).</p>
+<p><strong>Key idea:</strong> Trace the pointers carefully for one iteration to see the pattern: each iteration swaps one adjacent pair of nodes.</p>
+<p><strong>Solution:</strong><br />
+Step 1: Start: dummy → 1 → 2 → 3 → 4 → 5 → 6 → 7, and <code>prev = dummy</code>.<br />
+Step 2: Iteration 1: <code>a = 1</code>, <code>b = 2</code>. <code>a.nxt = b.nxt</code> makes 1 → 3. <code>b.nxt = a</code> makes 2 → 1. <code>prev.nxt = b</code> makes dummy → 2. <code>prev = a</code> (node 1). The list is 2 → 1 → 3 → 4 → 5 → 6 → 7.<br />
+Step 3: Iteration 2 (prev = 1): <code>a = 3</code>, <code>b = 4</code>: 3 → 5, 4 → 3, 1 → 4, prev = 3. List: 2, 1, 4, 3, 5, 6, 7.<br />
+Step 4: Iteration 3 (prev = 3): <code>a = 5</code>, <code>b = 6</code>: 5 → 7, 6 → 5, 3 → 6, prev = 5. List: 2, 1, 4, 3, 6, 5, 7.<br />
+Step 5: Now <code>prev.nxt</code> is 7 and <code>prev.nxt.nxt</code> is None, so the loop stops. The odd last node 7 stays in place.<br />
+Step 6: Weighted sum: \(1\cdot2+2\cdot1+3\cdot4+4\cdot3+5\cdot6+6\cdot5+7\cdot7=2+2+12+12+30+30+49=137\). Running the program prints 137.</p>
+<p><strong>Answer:</strong> 137.</p>
+<p><strong>Common mistakes:</strong> thinking the function reverses the list (that gives \(\sum i(8-i)=84\)), or leaving the list unchanged (\(\sum i^2=140\)).</p>
+<p><strong>Revise:</strong> DSA Ch 4 — Linked lists (pointer manipulation, dummy head).</p>
+<h3 id="q60-insertion-orders-that-give-the-same-bst-2-marks-nat">Q.60 — Insertion orders that give the same BST (2 marks, NAT)</h3>
+<p><strong>Question (brief):</strong> How many permutations of 1..7 build the same BST as 4, 2, 6, 1, 3, 5, 7?</p>
+<p><strong>Key idea:</strong> The root must be inserted first. After that, the keys of the left subtree and the keys of the right subtree never affect each other, so their two insertion sequences can be interleaved in any way. This gives a recursive count.</p>
+<p><strong>Solution:</strong><br />
+Step 1: The tree: root 4; left subtree root 2 with children 1 and 3; right subtree root 6 with children 5 and 7.<br />
+Step 2: Key 4 must come first (the first key inserted becomes the root).<br />
+Step 3: Left subtree keys {1, 2, 3}: 2 must come before 1 and 3, and 1 and 3 can be in either order. So 2 valid orders: (2, 1, 3) and (2, 3, 1).<br />
+Step 4: Right subtree keys {5, 6, 7}: similarly 2 valid orders: (6, 5, 7) and (6, 7, 5).<br />
+Step 5: After key 4, the remaining 6 positions are shared by the 3 left keys and the 3 right keys. Choosing which 3 positions hold the left keys can be done in \(\binom63=20\) ways; within those positions, the left keys follow one of their valid orders, and the same for the right keys.<br />
+Step 6: Total \(=\binom63\times2\times2=20\times4=80\). (General rule: \(\text{ways}(T)=\binom{n-1}{|L|}\cdot\text{ways}(L)\cdot\text{ways}(R)\).)<br />
+Step 7: A computer check that inserted all \(7!=5040\) permutations found exactly 80 that give this tree.</p>
+<p><strong>Answer:</strong> 80.</p>
+<p><strong>Common mistakes:</strong> answering 4 (forgetting the interleavings), 20 (forgetting the orders inside each subtree), or 8 (multiplying \(2\times2\times2\) without the binomial factor).</p>
+<p><strong>Revise:</strong> DSA Ch 5 — Trees (BST insertion); Probability Ch 1 — Counting (combinations).</p>
+<h3 id="q61-all-with-a-possibly-empty-subquery-2-marks-nat">Q.61 — <code>&gt; ALL</code> with a possibly empty subquery (2 marks, NAT)</h3>
+<p><strong>Question (brief):</strong> Count employees whose salary is greater than ALL salaries of the other employees in their department.</p>
+<p><strong>Key idea:</strong> <code>v &gt; ALL (S)</code> is TRUE when \(v\) is greater than every value in \(S\). If \(S\) is empty, it is TRUE (there is no value to fail against). Ties do not satisfy the strict <code>&gt;</code>.</p>
+<p><strong>Solution:</strong><br />
+Step 1: For each employee, the subquery lists the salaries of the <em>other</em> employees of the same department.<br />
+Step 2: D1: eid 1 (50) vs {70, 70}: no. eid 2 (70) vs {50, 70}: \(70&gt;70\) is false, so no. eid 3 (70) vs {50, 70}: no.<br />
+Step 3: D2: eid 4 is alone, so the subquery is empty and the condition is TRUE. Counted.<br />
+Step 4: D3: eid 5 (60) vs {30, 60}: no (tie). eid 6 (30): no. eid 8 (60) vs {60, 30}: no (tie).<br />
+Step 5: D4: eid 7 is alone: TRUE. Counted.<br />
+Step 6: D5: eid 9 (90) vs {20}: TRUE. Counted. eid 10 (20) vs {90}: no.<br />
+Step 7: Count = 3 (eids 4, 7 and 9). DuckDB returned 3; an equivalent NOT EXISTS query in SQLite also returned 3.</p>
+<p><strong>Answer:</strong> 3.</p>
+<p><strong>Common mistakes:</strong> 1 (forgetting that <code>&gt; ALL</code> over an empty set is TRUE, so lone employees are dropped); 7 (treating the ties in D1 and D3 as "greater", which is what <code>&gt;= ALL</code> would give).</p>
+<p><strong>Revise:</strong> DBMS Ch 5 — SQL (correlated subqueries, ALL/ANY, empty sets).</p>
+<h3 id="q62-left-join-with-the-filter-in-on-2-marks-nat">Q.62 — LEFT JOIN with the filter in ON (2 marks, NAT)</h3>
+<p><strong>Question (brief):</strong> <code>Dept LEFT JOIN Emp ON d.did = e.did AND e.salary &gt; 50</code>, then <code>COUNT(*)</code> per department. Find the sum of the counts.</p>
+<p><strong>Key idea:</strong> In a LEFT JOIN, the ON condition only decides which Emp rows match; every Dept row still appears at least once (padded with NULLs if nothing matches). <code>COUNT(*)</code> counts rows, including those NULL-padded rows.</p>
+<p><strong>Solution:</strong><br />
+Step 1: HR (did 1): employees 1 (40) and 2 (60). Only employee 2 satisfies salary &gt; 50. 1 joined row.<br />
+Step 2: IT (did 2): employees 3 (70), 4 (80), 5 (30). Employees 3 and 4 match. 2 joined rows.<br />
+Step 3: Ops (did 3): employee 6 (20) fails the condition. No match, so 1 NULL-padded row.<br />
+Step 4: Legal (did 4): no employees. 1 NULL-padded row.<br />
+Step 5: Employee 7 has did NULL; NULL = anything is not TRUE, so it matches no department. Since this is a LEFT join from Dept, unmatched Emp rows are not kept.<br />
+Step 6: GROUP BY dname with COUNT(*): HR 1, IT 2, Ops 1, Legal 1. Sum = 5. (SQLite and DuckDB both give these rows.)</p>
+<p><strong>Answer:</strong> 5.</p>
+<p><strong>Common mistakes:</strong> 3 from <code>COUNT(e.eid)</code> (which skips the NULL-padded rows, giving Ops 0 and Legal 0), or 3 from moving <code>e.salary &gt; 50</code> into a WHERE clause (which deletes the NULL-padded rows, because NULL &gt; 50 is not TRUE). Both change this query into a different one.</p>
+<p><strong>Revise:</strong> DBMS Ch 5 — SQL (outer joins, ON vs WHERE, COUNT(*) vs COUNT(column)).</p>
+<h3 id="q63-leave-one-out-error-of-1-nn-regression-2-marks-nat">Q.63 — Leave-one-out error of 1-NN regression (2 marks, NAT)</h3>
+<p><strong>Question (brief):</strong> Points \((1,3),(2,5),(4,4),(7,10),(8,8)\). LOOCV mean squared error of 1-NN regression?</p>
+<p><strong>Key idea:</strong> In LOOCV, each point is predicted by a model trained on the other points only. For 1-NN, the prediction is the \(y\) of the nearest <em>other</em> point.</p>
+<p><strong>Solution:</strong><br />
+Step 1: Hold out \(x=1\): nearest other point is \(x=2\) (distance 1), prediction 5, squared error \((3-5)^2=4\).<br />
+Step 2: Hold out \(x=2\): candidates \(x=1\) (distance 1) and \(x=4\) (distance 2); nearest is \(x=1\), prediction 3, error \((5-3)^2=4\).<br />
+Step 3: Hold out \(x=4\): candidates \(x=2\) (distance 2) and \(x=7\) (distance 3); nearest is \(x=2\), prediction 5, error \((4-5)^2=1\).<br />
+Step 4: Hold out \(x=7\): nearest is \(x=8\) (distance 1), prediction 8, error \((10-8)^2=4\).<br />
+Step 5: Hold out \(x=8\): nearest is \(x=7\) (distance 1), prediction 10, error \((8-10)^2=4\).<br />
+Step 6: No ties occurred. MSE \(=\frac{4+4+1+4+4}{5}=\frac{17}5=3.4\).</p>
+<p><strong>Answer:</strong> 3.4 (accepted range 3.39 to 3.41).</p>
+<p><strong>Common mistakes:</strong> keeping the held-out point in the training set (then each point is its own nearest neighbour and the error is 0 — this is training error, not validation error); or averaging the absolute errors instead of squared errors.</p>
+<p><strong>Revise:</strong> ML Ch 5 — k-NN; Ch 10 — Cross-validation (LOOCV).</p>
+<h3 id="q64-pca-reconstruction-error-2-marks-nat">Q.64 — PCA reconstruction error (2 marks, NAT)</h3>
+<p><strong>Question (brief):</strong> Points \((4,2),(2,4),(-2,0),(0,-2)\). Keep only the first principal component. Average squared reconstruction error?</p>
+<p><strong>Key idea:</strong> Centre the data, find the top eigenvector \(u\) of the covariance matrix, and for each centred point \(c\) the squared reconstruction error is \(\lVert c\rVert^2-(c\cdot u)^2\) (Pythagoras). The average error equals the sum of the discarded eigenvalues (with divisor \(n\)).</p>
+<p><strong>Solution:</strong><br />
+Step 1: Mean \(=\left(\frac{4+2-2+0}4,\frac{2+4+0-2}4\right)=(1,1)\).<br />
+Step 2: Centred points: \((3,1)\), \((1,3)\), \((-3,-1)\), \((-1,-3)\).<br />
+Step 3: Covariance with divisor \(n=4\): \(\frac14\sum c_1^2=\frac{9+1+9+1}4=5\), \(\frac14\sum c_1c_2=\frac{3+3+3+3}4=3\), \(\frac14\sum c_2^2=5\). So \(S=\begin{bmatrix}5&amp;3\\3&amp;5\end{bmatrix}\).<br />
+Step 4: Eigenvalues: \(\det(S-\lambda I)=(5-\lambda)^2-9=0\), so \(5-\lambda=\pm3\), giving \(\lambda=8\) and \(\lambda=2\). For \(\lambda=8\): \((S-8I)u=0\) gives \(-3u_1+3u_2=0\), so \(u=\frac1{\sqrt2}(1,1)\).<br />
+Step 5: For \(c=(3,1)\): \(\lVert c\rVert^2=10\) and \(c\cdot u=\frac{4}{\sqrt2}\), so \((c\cdot u)^2=8\). Error \(=10-8=2\).<br />
+Step 6: The same calculation for \((1,3)\), \((-3,-1)\), \((-1,-3)\) also gives 2 each. Average \(=2\).<br />
+Step 7: Check: the discarded eigenvalue is 2, matching the rule in the key idea.</p>
+<p><strong>Answer:</strong> 2.</p>
+<p><strong>Common mistakes:</strong> reporting the kept eigenvalue 8 (that is the variance <em>explained</em>, not the error), reporting the total error over all four points (\(4\times2=8\)) instead of the average, or mixing divisors. Here the mean \((1,1)\) happens to lie along the principal direction, so forgetting to centre does not change this particular answer — but in general you must centre first.</p>
+<p><strong>Revise:</strong> ML Ch 13 — PCA (variance, reconstruction error).</p>
+<h3 id="q65-inference-in-a-bayesian-network-2-marks-nat">Q.65 — Inference in a Bayesian network (2 marks, NAT)</h3>
+<p><strong>Question (brief):</strong> P → D ← O, D → C. Find \(P(P=1\mid C=1)\).</p>
+<p><strong>Key idea:</strong> Inference by enumeration: \(P(P=1\mid C=1)=\dfrac{P(P=1,C=1)}{P(C=1)}\), where each joint probability is a sum over the hidden variables O and D of the product of the CPT entries.</p>
+<p><strong>Solution:</strong><br />
+Step 1: Factorisation: \(P(p,o,d,c)=P(p)\,P(o)\,P(d\mid p,o)\,P(c\mid d)\).<br />
+Step 2: Sum out O for \(P=1\): \(P(P=1,D=1)=0.1\,[\,0.2\times0.99+0.8\times0.90\,]=0.1\,[0.198+0.72]=0.1\times0.918=0.0918\). Then \(P(P=1,D=0)=0.1-0.0918=0.0082\).<br />
+Step 3: Same for \(P=0\): \(P(P=0,D=1)=0.9\,[\,0.2\times0.6+0.8\times0.05\,]=0.9\,[0.12+0.04]=0.9\times0.16=0.144\). Then \(P(P=0,D=0)=0.9-0.144=0.756\).<br />
+Step 4: Sum out D, using \(P(C=1\mid D=1)=0.8\) and \(P(C=1\mid D=0)=0.1\):<br />
+\(P(P=1,C=1)=0.0918\times0.8+0.0082\times0.1=0.07344+0.00082=0.07426\).<br />
+\(P(P=0,C=1)=0.144\times0.8+0.756\times0.1=0.1152+0.0756=0.1908\).<br />
+Step 5: \(P(C=1)=0.07426+0.1908=0.26506\).<br />
+Step 6: \(P(P=1\mid C=1)=\frac{0.07426}{0.26506}=0.2802\).<br />
+Step 7: Sanity check: the prior \(P(P=1)\) is 0.1; a complaint is evidence of a power cut, so the posterior should rise, and it rises to about 0.28.</p>
+<p><strong>Answer:</strong> 0.28 (accepted range 0.27 to 0.29).</p>
+<p><strong>Common mistakes:</strong> ignoring complaints that happen when the site is up (the \(D=0\) terms), which gives \(P(P=1\mid D=1)=0.0918/0.2358\approx0.39\); or forgetting to sum over O and using only the row \(O=0\).</p>
+<p><strong>Revise:</strong> AI Ch 7 — Exact inference (enumeration, variable elimination); Ch 6 — Bayesian networks.</p>
+<script>
+// Print view: open every collapsible solution so the PDF shows it.
+window.matchMedia('print').addListener(m => { if (m.matches) document.querySelectorAll('details').forEach(d => d.open = true); });
+if (location.search.includes('print')) document.querySelectorAll('details').forEach(d => d.open = true);
+</script>
+</body></html>
